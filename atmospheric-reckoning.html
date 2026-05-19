@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Atmospheric Reckoning — Where We Are, Where We're Heading, What the Numbers Demand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --paper:#ece8df; --paper-deep:#dcd5c4; --ink:#0d1820; --ink-soft:#2a3942;
+  --ink-muted:#5d6e78; --ocean:#1f4c66; --ocean-deep:#0c2f44; --ember:#b8421e;
+  --ember-deep:#7e2a0e; --biosphere:#3d6b34; --warning:#c2691d; --rule:#0d1820;
+  --good:#3d6b34;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-weight:380;font-size:18px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 0 0.13 0 0 0 0.2 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+
+/* MASTHEAD & HERO */
+.masthead{padding:42px 0 24px;border-bottom:1.5px solid var(--rule)}
+.masthead-row{display:flex;justify-content:space-between;align-items:baseline;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);flex-wrap:wrap;gap:12px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ember);display:inline-block;margin-right:8px;vertical-align:middle}
+
+.hero{padding:80px 0 100px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:28px}
+.hero-title{font-family:'Fraunces',serif;font-weight:360;font-size:clamp(46px,7.2vw,110px);line-height:.94;letter-spacing:-.025em;margin-bottom:30px;font-variation-settings:'SOFT' 30,'opsz' 144}
+.hero-title .italic{font-style:italic;font-variation-settings:'SOFT' 100,'opsz' 144,'WONK' 1;color:var(--ember-deep)}
+.hero-sub{font-style:italic;font-size:clamp(20px,2.2vw,28px);line-height:1.35;max-width:900px;color:var(--ink-soft);font-weight:320}
+.hero-meta{margin-top:60px;padding-top:28px;border-top:.5px solid var(--ink-muted);display:grid;grid-template-columns:repeat(4,1fr);gap:32px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-muted)}
+.hero-meta strong{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:18px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:6px}
+
+/* HEADLINE STATS */
+.stats{padding:80px 0;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.stats-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:50px;text-align:center}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink-muted)}
+.stat{background:var(--paper);padding:36px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
+.stat-num{font-family:'Fraunces',serif;font-weight:320;font-size:clamp(44px,5.3vw,72px);line-height:1;letter-spacing:-.03em}
+.stat-num .unit{font-size:.42em;color:var(--ember-deep);vertical-align:super;margin-left:4px;font-weight:400}
+.stat-cap{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-muted);line-height:1.5;margin-top:16px}
+
+/* SECTION ARCHITECTURE */
+.section{padding:110px 0}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.section-tag::before{content:'';width:28px;height:1.5px;background:var(--ember-deep)}
+.section-title{font-family:'Fraunces',serif;font-weight:380;font-size:clamp(36px,4.8vw,64px);line-height:1.02;letter-spacing:-.022em;margin-bottom:44px;max-width:980px;font-variation-settings:'SOFT' 30,'opsz' 144}
+.section-title em{font-style:italic;color:var(--ember-deep);font-variation-settings:'SOFT' 100,'WONK' 1}
+.lead{font-size:21px;line-height:1.55;max-width:820px;margin-bottom:28px;font-weight:380}
+p.body{max-width:820px;margin-bottom:22px}
+p.body strong{font-weight:500;color:var(--ember-deep)}
+
+.subhead{font-family:'Fraunces',serif;font-weight:380;font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.015em;margin:50px 0 14px;max-width:880px;font-variation-settings:'SOFT' 30,'opsz' 96}
+.subhead em{font-style:italic;color:var(--ember-deep);font-variation-settings:'WONK' 1}
+
+/* MATH / EQUATION CARDS */
+.math-card{background:var(--paper-deep);border:1px solid var(--rule);padding:50px 56px;margin:40px 0;position:relative}
+.math-card::before{content:attr(data-label);position:absolute;top:-10px;left:30px;background:var(--paper-deep);padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;color:var(--ember-deep)}
+.math-eq{font-family:'Fraunces',serif;font-weight:350;font-size:clamp(28px,4vw,46px);line-height:1.15;text-align:center;margin:8px 0;letter-spacing:-.02em}
+.math-eq .hot{font-style:italic;color:var(--ember);font-variation-settings:'WONK' 1}
+.math-eq .cold{font-style:italic;color:var(--ocean)}
+.math-eq .ok{font-style:italic;color:var(--good)}
+.math-eq .op{font-style:italic;color:var(--ink-muted);font-size:.6em}
+.math-eq .label{font-family:'JetBrains Mono',monospace;font-size:.32em;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);font-style:normal;display:block;margin-top:6px}
+.math-divider{text-align:center;margin:22px 0;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--ember-deep)}
+.math-cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--ink-muted);margin-top:18px}
+
+/* CHARTS */
+.chart-block{margin:50px 0 20px}
+.chart-block svg{width:100%;height:auto;display:block;border:1px solid rgba(0,0,0,.06);background:var(--paper)}
+.chart-cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.chart-title{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);margin-bottom:6px;font-weight:420}
+
+/* DEGREE CARDS - the core element of section 03 */
+.degrees{margin:50px 0}
+.degree{display:grid;grid-template-columns:200px 1fr 280px;gap:36px;padding:48px 0;border-bottom:.5px solid var(--ink-muted);align-items:start;transition:background .4s ease}
+.degree:hover{background:rgba(184,66,30,.04)}
+.degree:last-child{border-bottom:none}
+.degree-marker{font-family:'Fraunces',serif;font-weight:300;line-height:1;letter-spacing:-.03em;font-style:italic;font-variation-settings:'WONK' 1}
+.degree-marker .num{font-size:clamp(56px,7vw,96px);display:block}
+.degree-marker .num.t15{color:var(--warning)}
+.degree-marker .num.t2{color:#a85a1e}
+.degree-marker .num.t3{color:var(--ember)}
+.degree-marker .num.t4{color:var(--ember-deep)}
+.degree-marker .lbl{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;font-weight:500}
+.degree-marker .lbl strong{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:18px;letter-spacing:-.01em;color:var(--ink);margin-top:4px;text-transform:none}
+.degree-body h3{font-family:'Fraunces',serif;font-weight:480;font-size:24px;line-height:1.15;margin-bottom:18px;letter-spacing:-.015em}
+.degree-list{list-style:none}
+.degree-list li{padding-left:24px;position:relative;margin-bottom:14px;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+.degree-list li::before{content:'·';position:absolute;left:8px;top:0;color:var(--ember);font-weight:700;font-size:18px;line-height:1.4}
+.degree-list li strong{color:var(--ink);font-weight:500}
+.degree-list li .fig{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--ember-deep);display:inline-block;padding:1px 6px;background:rgba(184,66,30,.10);margin-right:6px;font-weight:500;border-radius:2px}
+.degree-status{border-left:.5px solid var(--ink-muted);padding-left:28px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.degree-status .status-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:6px;font-weight:600}
+.degree-status .prob{font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:var(--ink);font-weight:480;line-height:1.2;margin-bottom:14px}
+
+/* TIPPING POINT CARDS */
+.tipping-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.tipping{background:var(--paper-deep);border-top:3px solid var(--ember);padding:28px 28px 24px;position:relative;transition:all .4s ease}
+.tipping:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,24,32,.08)}
+.tipping.passed{border-top-color:var(--ember-deep)}
+.tipping.near{border-top-color:var(--warning)}
+.tipping.distant{border-top-color:var(--ocean)}
+.tipping-tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.tipping.passed .tipping-tag{color:var(--ember-deep)}
+.tipping.near .tipping-tag{color:var(--warning)}
+.tipping.distant .tipping-tag{color:var(--ocean)}
+.tipping h4{font-family:'Fraunces',serif;font-weight:480;font-size:22px;line-height:1.15;letter-spacing:-.012em;margin-bottom:14px;font-style:italic}
+.tipping h4 em{font-style:normal;color:var(--ember-deep);font-variation-settings:'WONK' 1;font-weight:500}
+.tipping p{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin-bottom:14px}
+.tipping-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;border-top:.5px solid var(--ink-muted)}
+.tipping-row > div{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted)}
+.tipping-row > div strong{display:block;font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:var(--ink);font-weight:480;letter-spacing:-.005em;margin-top:4px;text-transform:none;line-height:1.2}
+.tipping-row > div.danger strong{color:var(--ember-deep)}
+
+/* LOCKED-IN BLOCK */
+.locked-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ink-muted);margin:40px 0}
+.locked{background:var(--paper);padding:28px 28px;min-height:170px}
+.locked-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:10px}
+.locked h5{font-family:'Fraunces',serif;font-size:21px;font-weight:480;letter-spacing:-.012em;margin-bottom:10px;line-height:1.15;font-style:italic}
+.locked h5 .fig{font-style:normal;color:var(--ember-deep);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.05em;background:rgba(184,66,30,.10);padding:2px 8px;margin-left:6px;font-weight:500;vertical-align:3px;border-radius:2px}
+.locked p{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+
+/* COST/BENEFIT MATH BLOCKS */
+.costs{margin:40px 0}
+.cost-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 100px;gap:24px;padding:22px 0;border-bottom:.5px solid var(--ink-muted);align-items:center}
+.cost-row.head{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember-deep);padding:14px 0;border-bottom:1px solid var(--ink);font-weight:600}
+.cost-name{font-family:'Fraunces',serif;font-size:17px;font-weight:460;letter-spacing:-.01em}
+.cost-name span{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:4px;font-weight:500}
+.cost-val{font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--ink);font-weight:480;letter-spacing:-.01em}
+.cost-val.good{color:var(--good)}
+.cost-val.bad{color:var(--ember-deep)}
+.cost-bar-track{position:relative;height:6px;background:var(--paper-deep);border:.5px solid var(--ink-muted)}
+.cost-bar-fill{position:absolute;top:-.5px;left:-.5px;height:6px;background:var(--good);width:0;transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+.cost-bar-fill.bad{background:var(--ember-deep)}
+
+/* GEOGRAPHY BLOCK */
+.geo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:40px}
+.geo{padding:30px 0;border-top:1px solid var(--ink)}
+.geo-name{font-family:'Fraunces',serif;font-size:24px;font-weight:480;letter-spacing:-.015em;margin-bottom:6px;font-style:italic}
+.geo-name em{font-style:normal;color:var(--ember-deep);font-variation-settings:'WONK' 1;font-weight:500}
+.geo-meta{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:16px;font-weight:500}
+.geo p{font-size:15px;line-height:1.55;color:var(--ink-soft);margin-bottom:12px;max-width:none}
+.geo .impact-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;margin-top:6px;border-top:.5px dashed var(--ink-muted)}
+.geo .impact-row > div{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);font-weight:500}
+.geo .impact-row > div strong{display:block;font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:var(--ember-deep);font-weight:500;letter-spacing:-.005em;margin-top:3px;text-transform:none;line-height:1.2}
+
+/* DUALITY (used in §02 trajectories) */
+.duality{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:stretch;margin:50px 0}
+.dside{padding:30px 30px;background:var(--paper-deep);border-top:2px solid var(--ember-deep)}
+.dside.alt{border-top-color:var(--ocean-deep)}
+.dside-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:10px}
+.dside.alt .dside-tag{color:var(--ocean-deep)}
+.dside h4{font-family:'Fraunces',serif;font-size:24px;font-weight:460;letter-spacing:-.012em;margin-bottom:12px;line-height:1.15;font-style:italic}
+.dside h4 em{font-style:normal;color:var(--ember-deep);font-weight:500;font-variation-settings:'WONK' 1}
+.dside.alt h4 em{color:var(--ocean-deep)}
+.dside p{font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.duality-vs{font-family:'Fraunces',serif;font-size:42px;color:var(--ink-muted);align-self:center;font-style:italic;font-variation-settings:'WONK' 1;line-height:1}
+
+/* DARK INSIGHT PANEL */
+.insight{padding:50px 56px;background:var(--ink);color:var(--paper);margin:50px 0;position:relative}
+.insight::before{content:attr(data-label);position:absolute;top:-10px;left:30px;background:var(--ink);padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;color:var(--ember)}
+.insight p{font-family:'Fraunces',serif;font-size:19px;line-height:1.5;font-weight:380;letter-spacing:-.005em;max-width:920px;font-style:italic}
+.insight p em{font-style:normal;color:var(--ember);font-weight:500;font-variation-settings:'WONK' 1}
+.insight p strong{font-weight:500;color:#e6b896;font-style:normal}
+
+/* PULL QUOTE */
+.pull{padding:100px 0;text-align:center;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);margin:60px 0}
+.pull blockquote{font-family:'Fraunces',serif;font-weight:320;font-style:italic;font-size:clamp(28px,4.2vw,52px);line-height:1.18;letter-spacing:-.015em;max-width:1080px;margin:0 auto;font-variation-settings:'SOFT' 100,'opsz' 144,'WONK' 1}
+.pull blockquote::before{content:'"';font-size:1.4em;color:var(--ember);line-height:0;vertical-align:-.4em;margin-right:.05em}
+.pull blockquote::after{content:'"';font-size:1.4em;color:var(--ember);line-height:0;vertical-align:-.4em}
+.pull-attr{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-muted);margin-top:40px}
+
+/* SKEPTICAL CLAIMS - paired claim/response blocks */
+.skeptic-intro{background:var(--paper-deep);border-left:3px solid var(--ocean);padding:30px 36px;margin:40px 0 50px;max-width:920px}
+.skeptic-intro-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ocean-deep);margin-bottom:12px;font-weight:600}
+.skeptic-intro p{font-family:'Fraunces',serif;font-size:18px;line-height:1.5;font-weight:380;letter-spacing:-.005em;font-style:italic;color:var(--ink-soft)}
+.skeptic-intro p em{font-style:normal;color:var(--ocean-deep);font-weight:500;font-variation-settings:'WONK' 1}
+
+.claim-block{margin:50px 0;border-top:1px solid var(--ink);padding-top:36px}
+.claim-block:first-of-type{border-top:none;padding-top:0;margin-top:30px}
+.claim-num{font-family:'Fraunces',serif;font-style:italic;font-weight:320;font-size:14px;color:var(--ocean-deep);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;font-variation-settings:'WONK' 1}
+.claim-num strong{font-family:'JetBrains Mono',monospace;color:var(--ember-deep);font-weight:600;font-style:normal;letter-spacing:.22em;margin-right:10px;font-size:11px;text-transform:uppercase}
+
+.claim{background:rgba(31,76,102,.06);padding:24px 28px;margin-bottom:0;border-left:3px solid var(--ocean);border-radius:0}
+.claim h4{font-family:'Fraunces',serif;font-weight:480;font-size:21px;line-height:1.2;letter-spacing:-.012em;margin-bottom:10px;font-style:italic;color:var(--ocean-deep)}
+.claim h4::before{content:'"';color:var(--ocean);font-weight:400;font-size:1.2em;line-height:0;vertical-align:-.3em;margin-right:.05em}
+.claim h4::after{content:'"';color:var(--ocean);font-weight:400;font-size:1.2em;line-height:0;vertical-align:-.3em}
+.claim p{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin-bottom:0;font-style:italic}
+
+.response{padding:24px 28px 8px;border-left:3px solid var(--ember-deep);background:rgba(184,66,30,.04)}
+.response-tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--ember-deep);font-weight:600;margin-bottom:12px}
+.response p{font-size:15.5px;line-height:1.6;color:var(--ink-soft);margin-bottom:14px;max-width:none}
+.response p strong{color:var(--ink);font-weight:500}
+.response p:last-child{margin-bottom:0}
+.response .verdict{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:3px 9px;margin-top:6px;font-weight:600;border:1px solid currentColor}
+.verdict.fail{color:var(--ember-deep)}
+.verdict.partial{color:var(--warning)}
+.verdict.legitimate{color:var(--good)}
+
+/* Test-the-claim list — observable contradictions */
+.tests{margin:40px 0;padding:36px 40px;background:var(--paper-deep);border:1px solid var(--rule);position:relative}
+.tests::before{content:'IF THE HOAX CLAIM WERE TRUE';position:absolute;top:-10px;left:30px;background:var(--paper-deep);padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;color:var(--ember-deep)}
+.tests-intro{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--ink-soft);margin-bottom:24px;line-height:1.5;max-width:840px}
+.test-row{display:grid;grid-template-columns:1fr auto;gap:24px;padding:14px 0;border-bottom:.5px dashed var(--ink-muted)}
+.test-row:last-child{border-bottom:none}
+.test-claim{font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.test-claim strong{color:var(--ink);font-weight:500;display:block;margin-bottom:3px;font-family:'Fraunces',serif;font-size:16px;font-style:italic}
+.test-result{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--ember-deep);font-weight:600;text-align:right;line-height:1.4;align-self:center;max-width:280px}
+
+/* CITATIONS */
+sup.cite{font-family:'JetBrains Mono',monospace;font-size:.6em;font-weight:600;color:var(--ocean-deep);text-decoration:none;letter-spacing:.02em;vertical-align:super;line-height:0;padding:0 1px;cursor:default}
+sup.cite::before{content:'['}
+sup.cite::after{content:']'}
+sup.cite:hover{color:var(--ember-deep)}
+
+/* REFERENCES SECTION */
+.refs-intro{font-family:'Fraunces',serif;font-size:17px;line-height:1.55;font-style:italic;color:var(--ink-soft);max-width:880px;margin-bottom:40px}
+.refs-intro strong{font-style:normal;color:var(--ink);font-weight:500}
+
+.ref-group{margin:50px 0 0;padding-top:24px;border-top:1px solid var(--ink)}
+.ref-group:first-of-type{margin-top:30px}
+.ref-group-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ember-deep);margin-bottom:24px;font-weight:600}
+
+.refs{display:grid;grid-template-columns:1fr;gap:0}
+.ref{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:14px 0;border-bottom:.5px dashed var(--ink-muted);align-items:start}
+.ref:last-child{border-bottom:none}
+.ref-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--ocean-deep);letter-spacing:.05em;padding-top:3px}
+.ref-text{font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
+.ref-text strong{color:var(--ink);font-weight:500}
+.ref-text em{font-style:italic;color:var(--ink)}
+.ref-text .url{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ocean-deep);letter-spacing:.02em;word-break:break-all;display:inline-block;margin-top:2px}
+
+/* FOOTER */
+footer{padding:60px 0 80px;border-top:1.5px solid var(--rule);text-align:center}
+footer .mark{font-family:'Fraunces',serif;font-size:34px;font-style:italic;color:var(--ember-deep);letter-spacing:-.01em;margin-bottom:20px;font-variation-settings:'WONK' 1}
+footer .meta{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-meta{grid-template-columns:repeat(2,1fr);gap:24px}
+  .degree{grid-template-columns:1fr;gap:20px;padding:32px 0}
+  .degree-marker{display:flex;align-items:center;gap:18px}
+  .degree-marker .num{font-size:60px}
+  .degree-status{border-left:none;border-top:.5px solid var(--ink-muted);padding-left:0;padding-top:18px}
+  .tipping-grid{grid-template-columns:1fr;gap:18px}
+  .locked-grid{grid-template-columns:1fr;gap:1px}
+  .cost-row{grid-template-columns:1fr 1fr;gap:12px;padding:16px 0}
+  .cost-row.head{display:none}
+  .cost-row > .cost-bar-track{display:none}
+  .geo-grid{grid-template-columns:1fr;gap:24px}
+  .duality{grid-template-columns:1fr;gap:14px}
+  .duality-vs{transform:rotate(90deg);font-size:32px}
+  .insight{padding:32px 22px}
+  .insight p{font-size:16px}
+  .math-card{padding:36px 22px}
+  .section{padding:70px 0}
+  .skeptic-intro{padding:22px 24px}
+  .claim,.response{padding:18px 20px}
+  .claim h4{font-size:18px}
+  .response p{font-size:14.5px}
+  .tests{padding:24px 22px}
+  .test-row{grid-template-columns:1fr;gap:6px;padding:12px 0}
+  .test-result{text-align:left;max-width:none}
+  .ref{grid-template-columns:36px 1fr;gap:12px;padding:12px 0}
+  .ref-num{font-size:10px}
+  .ref-text{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span><span class="dot"></span>Standalone Companion · 2026</span>
+      <span>May 2026 · Edition 01</span>
+      <span>The Atmospheric Reckoning</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">A Data-Led Diagnosis of the Climate Crisis</div>
+    <h1 class="hero-title">The Atmospheric<br/><span class="italic">Reckoning</span></h1>
+    <p class="hero-sub">Where we are. Where we're heading. What every additional degree actually costs. The numbers that govern the next century — and the asymmetries most analysis quietly omits.</p>
+    <div class="hero-meta">
+      <div>Atmospheric CO₂<strong>~430 ppm — May 2025/26</strong></div>
+      <div>Warming vs. 1850-1900<strong>+1.55°C in 2024</strong></div>
+      <div>1.5°C 3-yr average<strong>Crossed 2023–2025</strong></div>
+      <div>Annual emissions<strong>~37.4 GtCO₂ · 2024</strong></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stats-label">The Defining Numbers — May 2026</div>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num">430.5<span class="unit">ppm</span></div><div class="stat-cap">Atmospheric CO₂ at Mauna Loa, May 2025 peak — highest in over 2 million years.<sup class="cite">1,2</sup> Preindustrial baseline: 280 ppm.<sup class="cite">9</sup> Annual rise: 2.6 ppm/yr over past decade.<sup class="cite">1</sup></div></div>
+      <div class="stat"><div class="stat-num">+1.55<span class="unit">°C</span></div><div class="stat-cap">Global mean surface temperature anomaly in 2024 — the first single calendar year to exceed 1.5°C.<sup class="cite">4</sup> 2025 ran ~1.43°C.<sup class="cite">4,5</sup> 3-year average 2023–2025 has crossed the threshold.<sup class="cite">5</sup></div></div>
+      <div class="stat"><div class="stat-num">37.4<span class="unit">Gt</span></div><div class="stat-cap">Annual CO₂ emissions in 2024 — a record high.<sup class="cite">7</sup> Cumulative human emissions since 1850 ~2,500 GtCO₂.<sup class="cite">6</sup> Remaining 1.5°C budget: ~200 GtCO₂ at 50% odds.<sup class="cite">6</sup></div></div>
+      <div class="stat"><div class="stat-num">~7<span class="unit">yr</span></div><div class="stat-cap">Years of current emissions until the remaining 1.5°C carbon budget is exhausted. The "task is now to make 1.5°C overshoot temporary and minimal" — UNEP 2025.<sup class="cite">7</sup></div></div>
+    </div>
+  </section>
+
+  <!-- §01 — DIAGNOSIS -->
+  <section class="section reveal">
+    <div class="section-tag">§ 01 — The Numbers as They Stand</div>
+    <h2 class="section-title">The atmospheric budget is the <em>only debt</em> that cannot be refinanced.</h2>
+    <p class="lead">Three numbers govern the climate conversation. The first is atmospheric CO₂ concentration — what the air contains. The second is global mean surface temperature relative to the 1850-1900 preindustrial baseline — what the planet has warmed to. The third is annual emissions — how fast we are still adding to the problem. All three are at record highs, and all three are still rising.</p>
+
+    <div class="math-card" data-label="THE CORE ARITHMETIC">
+      <div class="math-eq"><span class="hot">430 ppm</span> <span class="op">·</span> <span class="hot">+1.55°C</span> <span class="op">·</span> <span class="hot">37.4 Gt/yr</span><span class="label">Where we are — May 2026</span></div>
+      <div class="math-divider">— compared to —</div>
+      <div class="math-eq"><span class="cold">280 ppm</span> <span class="op">·</span> <span class="cold">0.0°C</span> <span class="op">·</span> <span class="cold">2 Gt/yr</span><span class="label">Preindustrial baseline — 1850-1900</span></div>
+      <div class="math-divider">— remaining 1.5°C carbon budget —</div>
+      <div class="math-eq"><span class="hot">~200 GtCO₂</span> <span class="op">at 50% odds · ~7 years at current rate</span><span class="label">IPCC AR6 WGI, updated to 2024 emissions</span></div>
+      <div class="math-cap">The budget is consumed cumulatively. Every gigaton emitted today is one less remaining tomorrow.</div>
+    </div>
+
+    <p class="body">The crucial fact about CO₂ is that <strong>it accumulates.</strong> Methane breaks down in about a decade. CO₂ stays for centuries — much of what was emitted in 1990 is still in the atmosphere now, and roughly a quarter of what we emit today will still be warming the planet a thousand years from now. This is why the framing matters: targets like "net zero by 2050" describe the rate at which we stop adding to the problem, not the cumulative damage already locked in. The total amount emitted determines the eventual temperature; the year we reach zero merely determines when the rise stops.</p>
+
+    <p class="body">The atmospheric CO₂ concentration at Mauna Loa, the world's longest continuous record, has been measured since 1958.<sup class="cite">1,2</sup> It has risen every single year. From an average increase of 0.8 ppm/year in the 1960s, the rate now exceeds 2.6 ppm/year — <strong>roughly 100 times faster than any natural increase in the geological record</strong>.<sup class="cite">9</sup> The Met Office forecasts 429.4 ± 0.6 ppm as the 2026 annual average.<sup class="cite">3</sup> The May 2025 monthly peak hit 430.5 ppm, the highest atmospheric CO₂ concentration in over 2 million years.<sup class="cite">2</sup></p>
+
+    <div class="chart-block">
+      <h3 class="chart-title">The Keeling Curve, 1958 – 2026</h3>
+      <svg viewBox="0 0 1100 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="co2g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8421e" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#b8421e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Background grid -->
+        <g stroke="#5d6e78" stroke-width="0.3" stroke-dasharray="2 4" opacity="0.4">
+          <line x1="70" y1="30" x2="1080" y2="30"/>
+          <line x1="70" y1="90" x2="1080" y2="90"/>
+          <line x1="70" y1="150" x2="1080" y2="150"/>
+          <line x1="70" y1="210" x2="1080" y2="210"/>
+          <line x1="70" y1="270" x2="1080" y2="270"/>
+        </g>
+        <!-- Y axis labels -->
+        <g font-family="JetBrains Mono" font-size="10" fill="#5d6e78" letter-spacing="1">
+          <text x="0" y="34">440 ppm</text>
+          <text x="0" y="94">400 ppm</text>
+          <text x="0" y="154">360 ppm</text>
+          <text x="0" y="214">320 ppm</text>
+          <text x="0" y="274">280 ppm</text>
+        </g>
+        <!-- Preindustrial baseline -->
+        <line x1="70" y1="270" x2="1080" y2="270" stroke="#3d6b34" stroke-width="0.8" stroke-dasharray="6 3"/>
+        <text x="1080" y="263" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#3d6b34" letter-spacing="1" font-weight="600">PREINDUSTRIAL · 280 PPM</text>
+        <!-- 350 ppm safe line (Hansen) -->
+        <line x1="70" y1="166" x2="1080" y2="166" stroke="#c2691d" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.7"/>
+        <text x="1080" y="161" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#c2691d" letter-spacing="1">350 PPM "SAFE" (HANSEN)</text>
+        <!-- Keeling curve - area -->
+        <path d="M 70 235 L 130 230 L 190 224 L 250 217 L 310 207 L 370 195 L 430 182 L 490 168 L 550 152 L 610 134 L 670 113 L 730 92 L 790 73 L 850 54 L 910 41 L 970 30 L 1080 22 L 1080 340 L 70 340 Z" fill="url(#co2g)"/>
+        <!-- Keeling curve - line -->
+        <path d="M 70 235 L 130 230 L 190 224 L 250 217 L 310 207 L 370 195 L 430 182 L 490 168 L 550 152 L 610 134 L 670 113 L 730 92 L 790 73 L 850 54 L 910 41 L 970 30 L 1080 22" fill="none" stroke="#0d1820" stroke-width="2.2"/>
+        <!-- Current point -->
+        <circle cx="1080" cy="22" r="5" fill="#b8421e"/>
+        <text x="1075" y="14" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#7e2a0e" font-weight="500">430 ppm · 2026</text>
+        <!-- 400 ppm crossover marker (2013) -->
+        <line x1="910" y1="30" x2="910" y2="340" stroke="#5d6e78" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.6"/>
+        <text x="910" y="350" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5d6e78" letter-spacing="1">2013 · 400 PPM</text>
+        <!-- X axis -->
+        <g font-family="JetBrains Mono" font-size="10" fill="#5d6e78" letter-spacing="1">
+          <text x="70" y="320">1958</text>
+          <text x="310" y="320">1975</text>
+          <text x="550" y="320">1995</text>
+          <text x="790" y="320">2015</text>
+          <text x="1080" y="320" text-anchor="end">2026</text>
+        </g>
+      </svg>
+      <div class="chart-cap">
+        <span>Atmospheric CO₂ concentration at Mauna Loa, annual mean, parts per million</span>
+        <span>Source: NOAA GML, Scripps Institution of Oceanography</span>
+      </div>
+    </div>
+
+    <p class="body">The temperature record is equally unambiguous. <strong>The eleven warmest years on record are the eleven most recent.</strong><sup class="cite">5</sup> 2024 was the warmest year ever measured, exceeding 1.5°C above preindustrial for the first time in a single calendar year.<sup class="cite">4</sup> 2025 came in slightly cooler at ~1.43°C due to a weak La Niña, but November 2025 still recorded 1.54°C anomaly. The three-year average 2023–2025 has crossed 1.5°C — the first three-year period to do so in instrumental history.<sup class="cite">5</sup></p>
+
+    <div class="insight" data-label="THE THRESHOLD QUESTION">
+      <p>The Paris Agreement targets are defined as <em>long-term averages</em>, typically over twenty years. Single-year exceedances are not formal breaches. But a three-year average above 1.5°C is no longer a temporary anomaly — it is the signal that the long-term average is approaching the limit. <strong>The UN Environment Programme's 2025 Emissions Gap Report concluded that "the relentless rise in emissions since 2020 rules out even theoretical routes to the goal of limiting global warming to 1.5°C."</strong><sup class="cite">7</sup> The task that remains is not avoidance. It is minimising the overshoot, and protecting the people whose lives the overshoot reaches first.</p>
+    </div>
+  </section>
+
+  <!-- §02 — TRAJECTORIES -->
+  <section class="section reveal">
+    <div class="section-tag">§ 02 — The Trajectories</div>
+    <h2 class="section-title">Four scenarios. Three are <em>incompatible</em> with Paris. One is no longer reachable.</h2>
+    <p class="lead">Climate trajectories are not predictions — they are conditional projections of what happens if specific policy assumptions hold. Four scenarios are commonly modelled by the IPCC and major climate institutions, and the gap between the most ambitious and the most pessimistic is roughly 3.5°C of warming by 2100. Each scenario corresponds to a different policy world, and the gap between them is the political-economy problem in numbers.</p>
+
+    <div class="chart-block">
+      <h3 class="chart-title">Global Mean Temperature Anomaly Trajectories, 1950 – 2100</h3>
+      <svg viewBox="0 0 1100 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="trajg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8421e" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#b8421e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#5d6e78" stroke-width="0.3" stroke-dasharray="2 4" opacity="0.4">
+          <line x1="80" y1="50" x2="1080" y2="50"/>
+          <line x1="80" y1="110" x2="1080" y2="110"/>
+          <line x1="80" y1="170" x2="1080" y2="170"/>
+          <line x1="80" y1="230" x2="1080" y2="230"/>
+          <line x1="80" y1="290" x2="1080" y2="290"/>
+        </g>
+        <g font-family="JetBrains Mono" font-size="10" fill="#5d6e78" letter-spacing="1">
+          <text x="0" y="54">5°C</text>
+          <text x="0" y="114">4°C</text>
+          <text x="0" y="174">3°C</text>
+          <text x="0" y="234">2°C</text>
+          <text x="0" y="294">1°C</text>
+          <text x="0" y="344">0°C</text>
+        </g>
+        <!-- 1.5C reference -->
+        <line x1="80" y1="263" x2="1080" y2="263" stroke="#3d6b34" stroke-width="0.8" stroke-dasharray="6 3"/>
+        <text x="85" y="258" font-family="JetBrains Mono" font-size="9" fill="#3d6b34" letter-spacing="1" font-weight="600">1.5°C PARIS THRESHOLD</text>
+        <line x1="80" y1="233" x2="1080" y2="233" stroke="#c2691d" stroke-width="0.6" stroke-dasharray="4 3" opacity="0.7"/>
+        <text x="85" y="228" font-family="JetBrains Mono" font-size="9" fill="#c2691d" letter-spacing="1">2.0°C "WELL BELOW"</text>
+        <!-- Historical line (1950-2025) -->
+        <path d="M 80 320 L 180 314 L 280 308 L 380 302 L 480 290 L 580 280 L 680 265 L 780 245 L 880 250 L 880 250" fill="none" stroke="#0d1820" stroke-width="2.5"/>
+        <!-- Today marker (2025 at 1.43C → y≈265) -->
+        <line x1="880" y1="50" x2="880" y2="345" stroke="#b8421e" stroke-width="0.6" stroke-dasharray="3 3"/>
+        <text x="880" y="42" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7e2a0e" letter-spacing="1" font-weight="600">TODAY · 2026</text>
+        <!-- Scenario 1: 1.5C compatible (drops back) -->
+        <path d="M 880 250 L 940 252 L 1000 255 L 1080 263" fill="none" stroke="#3d6b34" stroke-width="2" stroke-dasharray="0"/>
+        <text x="1075" y="270" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#3d6b34" font-weight="500">~1.5°C · Paris-compat</text>
+        <!-- Scenario 2: pledges (2.4) -->
+        <path d="M 880 250 L 940 240 L 1000 222 L 1080 200" fill="none" stroke="#c2691d" stroke-width="2"/>
+        <text x="1075" y="208" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#c2691d" font-weight="500">~2.4°C · pledges</text>
+        <!-- Scenario 3: current policy (2.7-3.1) -->
+        <path d="M 880 250 L 940 230 L 1000 198 L 1080 170" fill="none" stroke="#a85a1e" stroke-width="2"/>
+        <text x="1075" y="178" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#a85a1e" font-weight="500">~2.8°C · current policy</text>
+        <!-- Scenario 4: no policy / BAU (4-4.5) -->
+        <path d="M 880 250 L 940 215 L 1000 170 L 1080 105" fill="none" stroke="#7e2a0e" stroke-width="2"/>
+        <text x="1075" y="115" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#7e2a0e" font-weight="500">~4.0°C · no policy</text>
+        <!-- Area under historical -->
+        <path d="M 80 320 L 180 314 L 280 308 L 380 302 L 480 290 L 580 280 L 680 265 L 780 245 L 880 250 L 880 345 L 80 345 Z" fill="url(#trajg)" opacity="0.4"/>
+        <g font-family="JetBrains Mono" font-size="10" fill="#5d6e78" letter-spacing="1">
+          <text x="80" y="370">1950</text>
+          <text x="280" y="370">1975</text>
+          <text x="480" y="370">2000</text>
+          <text x="680" y="370">2025</text>
+          <text x="880" y="370">2050</text>
+          <text x="1080" y="370" text-anchor="end">2100</text>
+        </g>
+      </svg>
+      <div class="chart-cap">
+        <span>Global mean surface temperature anomaly relative to 1850-1900, observed + four scenarios</span>
+        <span>Source: WMO, UNEP Emissions Gap Report 2025, Climate Action Tracker</span>
+      </div>
+    </div>
+
+    <div class="duality">
+      <div class="dside">
+        <div class="dside-tag">The Pledged World</div>
+        <h4>Paris pledges <em>if fully delivered</em></h4>
+        <p>Nationally Determined Contributions (NDCs) submitted under Paris, if every government honoured them perfectly, would land the world at <strong>~2.4°C by 2100</strong>.<sup class="cite">7,8</sup> This is the optimistic upper bound of "current ambitions." Many of these pledges depend on long-term commitments by future governments that have not yet been elected. UNEP's 2025 assessment is that NDC delivery is consistently falling short of submitted targets.<sup class="cite">7</sup></p>
+      </div>
+      <div class="duality-vs">↔</div>
+      <div class="dside alt">
+        <div class="dside-tag">The Actual World</div>
+        <h4>Current policies <em>as legislated</em></h4>
+        <p>Policies currently in effect — what governments are actually doing, not what they have promised — point to <strong>2.7–3.1°C by 2100</strong>.<sup class="cite">8</sup> This is where existing carbon pricing, fuel-economy standards, renewable mandates, and emission caps actually lead. Almost every major emitter is missing its own legislated targets, mostly on the upside.<sup class="cite">7,8</sup></p>
+      </div>
+    </div>
+
+    <p class="body">The asymmetry that most analyses understate: <strong>warming damage is non-linear.</strong> The cost of going from 1°C to 1.5°C is much less than from 1.5°C to 2°C. The cost from 2°C to 3°C is larger again. The cost from 3°C to 4°C is civilisational. Each additional half-degree is not just more of the same — it crosses thresholds, triggers tipping points, and breaks systems that were robust at lower temperatures.</p>
+  </section>
+
+  <!-- §03 — DEGREES OF WARMING -->
+  <section class="section reveal">
+    <div class="section-tag">§ 03 — The Downsides of Inaction</div>
+    <h2 class="section-title">What each <em>additional degree</em> actually means.</h2>
+    <p class="lead">The standard IPCC framing treats warming in 0.5°C increments because the consequences are qualitatively different at each step.<sup class="cite">10</sup> Below are the four major thresholds — 1.5°C, 2°C, 3°C, 4°C — with specific projected consequences drawn from IPCC AR6,<sup class="cite">6,10</sup> supplemented by recent peer-reviewed projections. Every figure has uncertainty. The direction of the uncertainty is mostly toward "worse than the central estimate, sooner than projected."</p>
+
+    <div class="degrees">
+
+      <article class="degree">
+        <div class="degree-marker">
+          <span class="num t15">1.5°C</span>
+          <span class="lbl">Threshold · Paris target<strong>Currently exceeded in single years</strong></span>
+        </div>
+        <div class="degree-body">
+          <h3>Already locked in for the medium term.<sup class="cite">6,10</sup></h3>
+          <ul class="degree-list">
+            <li><span class="fig">70-90%</span> of warm-water coral reefs lost — even at 1.5°C central case. At 2°C, &gt;99% projected.</li>
+            <li><span class="fig">~14%</span> of land species at high extinction risk. Disproportionate loss in tropical mountain and freshwater systems.</li>
+            <li><span class="fig">~700M</span> people exposed to severe heat stress events (32°C+ feels-like) — already happening in 2025 across half of global land area.</li>
+            <li><span class="fig">~0.3m</span> sea level rise by 2100 from current commitment alone. Higher if Antarctic dynamics accelerate.</li>
+            <li><span class="fig">Doubled</span> frequency of extreme precipitation events vs. preindustrial. Already visible in Europe, South Asia, US flooding records.</li>
+            <li><span class="fig">~30%</span> reduction in Arctic summer sea ice. Ice-free summer Arctic possible by mid-century at this threshold.</li>
+            <li><span class="fig">+50M</span> people exposed to extreme drought-flood compound risk in South Asia and Sub-Saharan Africa.</li>
+          </ul>
+        </div>
+        <div class="degree-status">
+          <div class="status-label">Reachability</div>
+          <div class="prob">Single-year breaches now routine. 20-year average projected to cross threshold by ~2030.</div>
+          <div class="status-label">Reversibility</div>
+          Possible only with sustained net-negative emissions over decades after a temporary overshoot. Permafrost, ice-sheet, coral system commitments largely irreversible at policy timescales.
+        </div>
+      </article>
+
+      <article class="degree">
+        <div class="degree-marker">
+          <span class="num t2">2.0°C</span>
+          <span class="lbl">"Well below 2°C" upper bound<strong>Plausible best case</strong></span>
+        </div>
+        <div class="degree-body">
+          <h3>The qualitative break from the present world.<sup class="cite">6,10</sup></h3>
+          <ul class="degree-list">
+            <li><span class="fig">&gt;99%</span> of warm-water coral reefs lost. Marine food chains restructured. Reef-dependent fisheries collapse.</li>
+            <li><span class="fig">~18%</span> of land species at high extinction risk. Compounded by habitat loss and ecosystem-service disruption.</li>
+            <li><span class="fig">~2.0B</span> people exposed to extreme heat. <span class="fig">+1.7B</span> exposed to severe drought relative to 1.5°C scenario.</li>
+            <li><span class="fig">Ice-free</span> Arctic summers near-certain. Loss of Greenland surface mass acceleration. West Antarctic instability heightened.</li>
+            <li><span class="fig">0.4-0.8m</span> sea level rise by 2100, central estimate 0.6m. Tens of millions displaced from coastal cities and deltas.</li>
+            <li><span class="fig">10-30%</span> declines in staple crop yields in tropical regions. Northern grain belts also stressed by heat extremes.</li>
+            <li><span class="fig">36M km²</span> of permafrost begins destabilising — releasing additional CO₂ and methane in feedback loop.</li>
+            <li><span class="fig">3-5×</span> increase in 100-year flood frequency in major Asian river deltas.</li>
+          </ul>
+        </div>
+        <div class="degree-status">
+          <div class="status-label">Reachability</div>
+          <div class="prob">Best plausible outcome under maximum-ambition current pledges. Requires rapid 2025-2035 emission cuts not yet visible in policy.</div>
+          <div class="status-label">Reversibility</div>
+          Sea level rise commitment continues for centuries even if temperature stabilises. Marine ecosystems below this point are largely lost on human timescales.
+        </div>
+      </article>
+
+      <article class="degree">
+        <div class="degree-marker">
+          <span class="num t3">3.0°C</span>
+          <span class="lbl">Current-policy trajectory<strong>Where we are heading</strong></span>
+        </div>
+        <div class="degree-body">
+          <h3>The civilisational stress regime.<sup class="cite">10,19,22</sup></h3>
+          <ul class="degree-list">
+            <li><span class="fig">~47%</span> of land species at high extinction risk. Multiple ecosystem collapses now likely simultaneous, not sequential.</li>
+            <li><span class="fig">~1.5B</span> climate-driven migration estimated by 2050 in mid-range scenarios at this trajectory.</li>
+            <li><span class="fig">20-50%</span> regional crop yield losses across South Asia, Sub-Saharan Africa, Central America. Tropical agricultural collapse plausible.</li>
+            <li><span class="fig">Amazon</span> dieback risk substantially elevated. Rainforest-to-savanna transition over ~30-50% of basin possible this century.</li>
+            <li><span class="fig">AMOC</span> slowdown to weakening probable — paradoxically cooling Northwest Europe while elsewhere continues warming.</li>
+            <li><span class="fig">West Antarctic</span> Ice Sheet collapse plausible, committing the world to 3-5m sea-level rise over centuries.</li>
+            <li><span class="fig">~3B</span> people exposed to extreme heat. Outdoor labour in tropics becomes physiologically impossible during summer months.</li>
+            <li><span class="fig">10-20%</span> GDP loss in most heavily affected economies; global GDP impact ~10-20% lower than no-warming counterfactual.</li>
+          </ul>
+        </div>
+        <div class="degree-status">
+          <div class="status-label">Reachability</div>
+          <div class="prob">~2.7-3.1°C is the current-policy projection. Not a worst case — it is the legislated, in-effect, on-the-books trajectory.</div>
+          <div class="status-label">Reversibility</div>
+          Major tipping points likely crossed at this level. Geological-timescale commitments to sea-level rise, ice loss, ecosystem restructuring.
+        </div>
+      </article>
+
+      <article class="degree">
+        <div class="degree-marker">
+          <span class="num t4">4.0°C</span>
+          <span class="lbl">BAU / policy reversal<strong>Outside operational envelope</strong></span>
+        </div>
+        <div class="degree-body">
+          <h3>The end of the climate that built civilisation.<sup class="cite">10,29</sup></h3>
+          <ul class="degree-list">
+            <li><span class="fig">~80%+</span> of land species at high extinction risk. Mass extinction event of geological magnitude.</li>
+            <li><span class="fig">Outside</span> operational envelope of modern agriculture across much of tropics and subtropics. Heat + water stress + soil degradation simultaneous.</li>
+            <li><span class="fig">2-3+ m</span> sea-level rise commitment within centuries. Multi-metre rises by 2100 plausible if WAIS collapse triggered.</li>
+            <li><span class="fig">Lethal</span> heat exposure days routine in tropics. Wet-bulb temperatures exceeding human survival limits multiple weeks per year in South Asia and Persian Gulf.</li>
+            <li><span class="fig">Total</span> loss of mountain glaciers outside polar regions. Glacier-fed rivers — Indus, Ganges, Brahmaputra, Mekong — facing summer flow collapse.</li>
+            <li><span class="fig">Amazon</span> dieback majority likely. Boreal forest dieback substantial. Multiple major biomes in transition.</li>
+            <li><span class="fig">Permafrost</span> carbon release in gigatonne-scale feedback. Approaching positive-feedback territory.</li>
+            <li><span class="fig">Ocean</span> ecosystems collapsed beyond commercial viability. Coral systems gone. Marine food chain restructured.</li>
+          </ul>
+        </div>
+        <div class="degree-status">
+          <div class="status-label">Reachability</div>
+          <div class="prob">Reached under continued emission acceleration or policy reversal. The "stop trying" scenario. Not a forecast — a description of where physics ends up if politics fails completely.</div>
+          <div class="status-label">Reversibility</div>
+          Geological time. Civilisations would adapt within new physical constraints, but most current human geography becomes uninhabitable on human timescales.
+        </div>
+      </article>
+
+    </div>
+
+    <div class="insight" data-label="THE ASYMMETRY THAT MATTERS">
+      <p>The standard error in climate communication is treating each additional degree as equivalent. <em>It is not.</em> The damage function is convex.<sup class="cite">19</sup> 1°C to 1.5°C cost the world ~3-5% of GDP-equivalent damage. 1.5°C to 2°C costs ~10%. 2°C to 3°C costs ~20%. 3°C to 4°C is civilisationally destabilising.<sup class="cite">18,19</sup> <strong>Every half-degree avoided is exponentially more valuable than the last.</strong> This is why "1.5°C is dead, why bother" misreads the math. 1.7°C is still much better than 2.0°C. 2.0°C is still much better than 2.5°C. The fight is to land as low on the curve as possible, knowing that 1.5°C is gone.</p>
+    </div>
+  </section>
+
+  <!-- §04 — TIPPING POINTS -->
+  <section class="section reveal">
+    <div class="section-tag">§ 04 — Tipping Points</div>
+    <h2 class="section-title">Quantified <em>discontinuities</em> in the system.</h2>
+    <p class="lead">Climate response to greenhouse gas forcing is mostly smooth — but not entirely. Specific Earth-system components have threshold behaviour: incremental warming nudges them across a point of no return, after which they collapse, dieback, or destabilise on their own.<sup class="cite">29</sup> Crossing one tipping point can trigger others through cascading feedback. The science on individual thresholds is more uncertain than the science on average warming, but the structure is well established.<sup class="cite">10,29</sup> Eight major tipping points are tracked below, classified by current proximity.</p>
+
+    <div class="tipping-grid">
+
+      <article class="tipping near">
+        <div class="tipping-tag">Near · already underway</div>
+        <h4>Warm-water <em>coral reefs</em></h4>
+        <p>Mass bleaching events are now annual rather than once-per-decade. The Great Barrier Reef has experienced six mass bleaching events since 2016. 70-90% of warm-water reefs projected lost by 1.5°C; &gt;99% by 2°C.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~1.2-1.5°C</strong></div>
+          <div class="danger">Status<strong>Crossing now</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping near">
+        <div class="tipping-tag">Near · accelerating</div>
+        <h4>Greenland <em>Ice Sheet</em></h4>
+        <p>Currently losing ~270 Gt/year of ice. Past a tipping threshold somewhere between 1.5°C and 3°C, sustained melt becomes self-sustaining via surface elevation feedback. Commits world to ~7 metres of sea-level rise over centuries-to-millennia.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~1.5-3°C</strong></div>
+          <div class="danger">Status<strong>Approaching</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping near">
+        <div class="tipping-tag">Near · possibly past</div>
+        <h4>West Antarctic <em>Ice Sheet</em></h4>
+        <p>Marine ice cliff instability already underway in Thwaites and Pine Island glaciers. Some recent research suggests the threshold may already be crossed. Commits world to ~3.3 m sea level rise over centuries. Cannot be reversed by reducing emissions once triggered.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~1-2°C (uncertain)</strong></div>
+          <div class="danger">Status<strong>Possibly crossed</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping near">
+        <div class="tipping-tag">Near · monitoring</div>
+        <h4>Atlantic Meridional <em>Overturning Circulation</em></h4>
+        <p>The AMOC — the Gulf Stream system — has weakened ~15% since 1950. Some studies suggest collapse possible mid-century; IPCC AR6 considers it unlikely before 2100 but with low confidence. Collapse causes 5-10°C cooling over Northwest Europe alongside continued global warming elsewhere, plus 1m+ additional sea level rise on US East Coast.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>Uncertain</strong></div>
+          <div class="danger">Status<strong>Weakening</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping">
+        <div class="tipping-tag">Mid-range · 2-3°C</div>
+        <h4>Amazon <em>rainforest dieback</em></h4>
+        <p>Above ~3-4°C globally, combined with continued deforestation, the Amazon may transition from carbon sink to carbon source via tropical drought feedback. Currently ~17% deforested; tipping point estimated at ~20-25% deforestation. Loss converts forest to degraded savanna and releases ~90 GtCO₂.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~3-4°C + deforestation</strong></div>
+          <div>Status<strong>Approaching combined limit</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping">
+        <div class="tipping-tag">Mid-range · 2-4°C</div>
+        <h4>Permafrost <em>carbon release</em></h4>
+        <p>~1,500 GtC stored in Arctic permafrost — roughly twice current atmospheric CO₂. Currently releasing as gradual thaw, but threshold-style abrupt release possible above 2°C in widespread areas. Methane component (15-20%) particularly damaging due to higher per-molecule warming.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~2-4°C</strong></div>
+          <div>Status<strong>Gradual release underway</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping distant">
+        <div class="tipping-tag">Distant · 3-5°C</div>
+        <h4>Boreal <em>forest dieback</em></h4>
+        <p>Combined heat stress, drought, fire, and pest outbreaks may convert significant areas of northern boreal forest to grassland or shrubland. Already observed in regional patches; large-scale dieback projected above ~3-5°C. Releases stored carbon and reduces albedo.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~3-5°C</strong></div>
+          <div>Status<strong>Patches observed</strong></div>
+        </div>
+      </article>
+
+      <article class="tipping distant">
+        <div class="tipping-tag">Distant · 4-6°C</div>
+        <h4>East Antarctic <em>Ice Sheet</em></h4>
+        <p>The world's largest single ice mass — ~52 m sea-level equivalent if fully melted. Considered robust below 4°C, but recent research has reduced confidence in its long-term stability above that level. Loss occurs over millennia even once triggered; commitment is irreversible.</p>
+        <div class="tipping-row">
+          <div>Threshold<strong>~4-6°C</strong></div>
+          <div>Status<strong>Stable at present</strong></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="insight" data-label="THE CASCADE PROBLEM">
+      <p>Tipping points do not exist in isolation. AMOC slowdown reduces Atlantic heat transport, which could accelerate Greenland melt by changing regional temperature gradients. Greenland melt freshens the North Atlantic, which further weakens AMOC. Amazon dieback releases CO₂, which raises temperature, which raises probability of permafrost release, which raises temperature again.<sup class="cite">29</sup> <em>The papers do not currently agree on cascade probabilities.</em> What they do agree on: once started, tipping cascades are difficult or impossible to reverse on policy-relevant timescales.<sup class="cite">10,29</sup> <strong>This is the strongest single argument for holding warming as low as possible — not because 1.5°C is "safe," but because the cascade probability is materially lower at 1.5°C than at 2°C, and lower at 2°C than at 3°C.</strong></p>
+    </div>
+  </section>
+
+  <!-- §05 — LOCKED IN -->
+  <section class="section reveal">
+    <div class="section-tag">§ 05 — What is Already Locked In</div>
+    <h2 class="section-title">The consequences <em>we cannot avoid</em>, even with immediate action.</h2>
+    <p class="lead">The honest part of climate analysis most discourse elides: some things are no longer about prevention. Even if global emissions fell to zero in 2026 — which they will not — significant warming is already in the pipeline due to ocean thermal inertia, ice-sheet response lag, ecosystem damage, and the centuries-long residence time of CO₂.<sup class="cite">6,10</sup> The right framing for these is not despair, but the recognition that adaptation, not avoidance, is the operative response for committed harm.<sup class="cite">21</sup></p>
+
+    <div class="locked-grid">
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Ocean Heat</div>
+        <h5>Ocean warming continues<span class="fig">+0.4-0.6°C committed</span></h5>
+        <p>Oceans have absorbed ~90% of excess heat from greenhouse gas forcing. Even if atmospheric warming stops today, ocean warming continues for centuries — driving thermal expansion, marine heatwaves, ecosystem disruption, and tropical cyclone intensification.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Sea Level</div>
+        <h5>Multi-metre rise committed<span class="fig">~1-3m over centuries</span></h5>
+        <p>Even at 1.5°C stabilisation, sea level rises 0.3-0.5m by 2100 and continues for centuries due to ocean thermal expansion and slow ice-sheet response. At 2°C, multi-metre commitment is plausible. Coastal cities require either managed retreat or extraordinary protective infrastructure.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Glacial Loss</div>
+        <h5>Mountain glaciers largely gone<span class="fig">~50%+ loss by 2100</span></h5>
+        <p>Most mid-latitude and tropical mountain glaciers are committed to substantial loss even at 1.5°C. Hindu Kush–Himalaya: ~40-50% glacier mass loss. Andes: similar. European Alps: most small glaciers gone by 2050. Affects ~2 billion people dependent on glacier-fed water systems.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Coral Loss</div>
+        <h5>Reef systems largely past saving<span class="fig">~70-90% loss at 1.5°C</span></h5>
+        <p>Mass coral bleaching is now annual rather than decadal. Even at 1.5°C, 70-90% of warm-water reefs are lost. At 2°C, &gt;99%. Reef-dependent fisheries, coastal protection, and biodiversity already past the point where mitigation can save the system.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Climate Migration</div>
+        <h5>Displacement is already happening<span class="fig">~20-30M/yr already displaced</span></h5>
+        <p>Climate-related internal displacement is currently 20-30 million per year, dominated by extreme weather rather than slow-onset events. This rises sharply through 2050 regardless of mitigation. The question is whether response is orderly or chaotic, not whether displacement occurs.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Agricultural Shift</div>
+        <h5>Cultivation zones shift north<span class="fig">~100-300km/decade shift</span></h5>
+        <p>Climate zones for staple crops are already migrating poleward. Wheat belts shifting, coffee zones contracting, viticulture relocating. Even with stabilisation, this continues for decades. Some regions gain; many regions in the global tropics lose viable agriculture.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Heat Extremes</div>
+        <h5>Heat days continue rising<span class="fig">+2-4× by 2050</span></h5>
+        <p>Already-emitted greenhouse gases mean heat extremes continue intensifying through mid-century even with aggressive mitigation. Mortality, productivity loss, infrastructure stress all rise. Disproportionately affecting outdoor workers, the elderly, and tropical urban populations.</p>
+      </div>
+
+      <div class="locked">
+        <div class="locked-tag">Locked · Disease Range Shift</div>
+        <h5>Vector ranges expand<span class="fig">~1B additional people exposed</span></h5>
+        <p>Dengue, malaria, tick-borne diseases expanding into newly-suitable temperature zones. Aedes mosquitos established further north and at higher altitudes. Even with mitigation, range expansion continues through 2050. Health system adaptation, not prevention, is the relevant response.</p>
+      </div>
+
+    </div>
+
+    <p class="body">The implication is sharp: <strong>adaptation is not surrender.</strong> It is the protection of vulnerable populations from harms decisions already made. Adaptation infrastructure has consistently strong benefit-cost ratios — typically 4:1 to 10:1 for coastal protection, agricultural transition, and water security investment.<sup class="cite">21</sup> The fact that some warming is locked in does not make mitigation unimportant; it determines how much *additional* harm is on the table to fight for.</p>
+  </section>
+
+  <!-- §06 — MITIGATION MATH -->
+  <section class="section reveal">
+    <div class="section-tag">§ 06 — The Mitigation Math</div>
+    <h2 class="section-title">What <em>actually costs less</em>: action or inaction.</h2>
+    <p class="lead">Climate economics has historically focused on the discount rate — the question of how much we value future damage relative to present cost. Different discount rates produce wildly different "optimal" mitigation paths from the same physical projections. But under almost any reasonable discount rate, accelerated mitigation is now cheaper than the damage it avoids. The cost curves have moved dramatically in the past decade as renewables and storage costs have fallen.</p>
+
+    <div class="math-card" data-label="THE COST-DAMAGE COMPARISON">
+      <div class="math-eq"><span class="ok">~$3.5T/yr</span> <span class="op">incremental investment to 2050</span><span class="label">IEA Net Zero scenario · 1.5°C-compatible<sup class="cite">17</sup></span></div>
+      <div class="math-divider">— versus —</div>
+      <div class="math-eq"><span class="hot">~$23T+</span> <span class="op">cumulative GDP impact avoided</span><span class="label">NGFS, Swiss Re estimates vs 3°C scenario<sup class="cite">18,19</sup></span></div>
+      <div class="math-divider">— net —</div>
+      <div class="math-eq"><span class="ok">~5-7×</span> <span class="op">benefit-cost ratio</span><span class="label">Excludes non-economic damages: species loss, cultural displacement, human mortality</span></div>
+      <div class="math-cap">These numbers omit catastrophic and non-monetisable damages, which are larger but harder to quantify.</div>
+    </div>
+
+    <p class="body">The standard analysis works at aggregate level. The more important framing is per-ton mitigation costs by sector — because this tells you which interventions are easy and which are hard. The honest summary is that <strong>roughly 60-70% of required emissions reductions can be achieved at negative or low cost</strong>,<sup class="cite">17,20</sup> dominated by efficiency, methane regulation, electrification of light transport, and renewable/storage deployment. The harder 30-40% — industrial heat, aviation, shipping, residual agriculture, cement, steel — requires costlier technology development and is where mitigation cost rises above damage cost.<sup class="cite">17,20</sup></p>
+
+    <h3 class="subhead">Cost curves <em>by intervention</em> — what is cheap, what is expensive.</h3>
+
+    <div class="costs">
+      <div class="cost-row head">
+        <div>Intervention</div>
+        <div>Cost / ton CO₂ avoided</div>
+        <div>Scale potential</div>
+        <div>Feasibility</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Energy efficiency · buildings, motors, lighting<span>Net negative cost — pays back</span></div>
+        <div class="cost-val good">-$50 to -$10</div>
+        <div class="cost-val">~5-8 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Methane regulation · oil/gas, waste, agriculture<span>Targets short-lived but potent gas</span></div>
+        <div class="cost-val good">-$10 to $30</div>
+        <div class="cost-val">~2-3 Gt CO₂e/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="78"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Solar/wind/storage deployment<span>Costs fell ~85% in 2010s</span></div>
+        <div class="cost-val good">$0 to $50</div>
+        <div class="cost-val">~10-15 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="72"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">EV transition · light vehicles<span>TCO already favourable in most markets</span></div>
+        <div class="cost-val good">$0 to $80</div>
+        <div class="cost-val">~3-4 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="68"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Nuclear new-build · advanced reactors<span>Cost-overrun history; SMR may shift this</span></div>
+        <div class="cost-val">$50 to $120</div>
+        <div class="cost-val">~1-2 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="55"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Forest protection &amp; restoration<span>Real but limited; permanence questions</span></div>
+        <div class="cost-val">$20 to $100</div>
+        <div class="cost-val">~3-4 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="52"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Industrial process — cement, steel<span>Hydrogen-based, electric routes</span></div>
+        <div class="cost-val bad">$100 to $250</div>
+        <div class="cost-val">~3-4 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill bad" data-w="42"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Sustainable aviation fuel / hydrogen<span>Aviation hardest to decarbonise</span></div>
+        <div class="cost-val bad">$150 to $400</div>
+        <div class="cost-val">~1-2 Gt/yr</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill bad" data-w="32"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Direct air capture · gigaton scale<span>Technology emerging, cost falling</span></div>
+        <div class="cost-val bad">$200 to $1000</div>
+        <div class="cost-val">~0.1-1 Gt/yr by 2050</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill bad" data-w="22"></div></div>
+      </div>
+    </div>
+
+    <p class="body">The honest implication: <strong>start with the negative-cost and low-cost interventions</strong>. They alone are worth roughly 25-30 Gt CO₂/yr of mitigation potential — more than two-thirds of current emissions. Most of these are not being deployed at scale because of regulatory friction, capital allocation patterns, and political resistance, not because the economics fail. The expensive interventions matter for residual emissions and the last 20-30% of decarbonisation — but they are not the binding constraint today.</p>
+  </section>
+
+  <!-- §07 — ADAPTATION MATH -->
+  <section class="section reveal">
+    <div class="section-tag">§ 07 — The Adaptation Math</div>
+    <h2 class="section-title">What we must <em>build regardless</em> — and the benefit-cost numbers behind it.</h2>
+    <p class="lead">Adaptation infrastructure has consistently strong benefit-cost ratios because it protects against damage already largely committed. The IPCC's central estimate is that every $1 invested in well-targeted adaptation returns $4 to $10 in avoided damage.<sup class="cite">21</sup> The cost is unevenly distributed — the poorest countries face the largest adaptation needs and have the smallest capacity to fund them. The political-economy question is who pays. The mathematical question is settled.</p>
+
+    <div class="costs">
+      <div class="cost-row head">
+        <div>Adaptation category</div>
+        <div>Annual cost by 2050</div>
+        <div>Benefit-cost ratio</div>
+        <div>Urgency</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Coastal protection &amp; managed retreat<span>Storm surge, sea-level rise</span></div>
+        <div class="cost-val">$70-100B</div>
+        <div class="cost-val good">~6-10×</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="90"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Agricultural transition · heat/drought-resilient crops<span>Resilience, irrigation, shifting zones</span></div>
+        <div class="cost-val">$40-60B</div>
+        <div class="cost-val good">~5-8×</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Water security infrastructure<span>Storage, transmission, reuse</span></div>
+        <div class="cost-val">$60-90B</div>
+        <div class="cost-val good">~4-7×</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="78"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Urban heat &amp; building resilience<span>Cooling, shading, materials</span></div>
+        <div class="cost-val">$50-80B</div>
+        <div class="cost-val good">~4-6×</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="72"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Health system climate-readiness<span>Heat response, disease surveillance</span></div>
+        <div class="cost-val">$15-25B</div>
+        <div class="cost-val good">~6-9×</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="80"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Migration governance · orderly displacement<span>Resettlement, integration, rights</span></div>
+        <div class="cost-val">$20-40B</div>
+        <div class="cost-val">Hard to quantify</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="65"></div></div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Loss and damage finance · irreducible harm<span>For communities past adaptation</span></div>
+        <div class="cost-val">$100-300B by 2050</div>
+        <div class="cost-val">Justice, not economics</div>
+        <div class="cost-bar-track"><div class="cost-bar-fill" data-w="55"></div></div>
+      </div>
+    </div>
+
+    <div class="insight" data-label="THE FINANCE GAP">
+      <p>Climate-vulnerable countries need an estimated <em>$300-400 billion per year</em> in adaptation finance by 2030.<sup class="cite">7,21</sup> Current flows are roughly $30-40 billion — a tenth of what is required.<sup class="cite">7</sup> The Loss and Damage Fund agreed at COP28 has been capitalised at less than 1% of estimated mid-century need. <strong>The climate-finance gap is not a moral footnote. It is the operational gap between what is being built and what the science says is required.</strong> Bridging it requires either substantial expansion of public climate finance, new mechanisms (debt-for-climate swaps, special drawing rights reallocation, expanded MDB lending), or both.</p>
+    </div>
+  </section>
+
+  <!-- §08 — GEOGRAPHY -->
+  <section class="section reveal">
+    <div class="section-tag">§ 08 — The Geography of Harm</div>
+    <h2 class="section-title">The world is not warming <em>uniformly</em>. The harm is not distributed evenly.</h2>
+    <p class="lead">Climate impact is profoundly geographic. The Arctic is warming roughly 3.5× the global average.<sup class="cite">10</sup> The Mediterranean basin is warming ~1.5× global average.<sup class="cite">10</sup> South Asia faces compound monsoon disruption and glacier-fed-river flow change.<sup class="cite">10,21</sup> Sub-Saharan Africa faces agricultural collapse risk on top of existing food insecurity. Pacific island states face existence-level threats. Below are the major regional pictures — each anchored to current data, with central impact projections at 2°C and 3°C trajectories.<sup class="cite">10,21</sup></p>
+
+    <div class="geo-grid">
+
+      <div class="geo">
+        <h3 class="geo-name">South <em>Asia</em></h3>
+        <div class="geo-meta">India · Pakistan · Bangladesh · Nepal · Sri Lanka · ~1.9B people</div>
+        <p>Compound stress: monsoon variability increasing, glacier-fed river flow declining post-2050, heat extremes near survival limits in pre-monsoon months, coastal flooding in deltas. Bangladesh faces displacement of ~13-15M people from sea-level rise alone by 2050.</p>
+        <div class="impact-row">
+          <div>2°C impact<strong>~1.5-2× heat mortality</strong></div>
+          <div>3°C impact<strong>Indus, Ganges summer flow halved</strong></div>
+        </div>
+      </div>
+
+      <div class="geo">
+        <h3 class="geo-name">Sub-Saharan <em>Africa</em></h3>
+        <div class="geo-meta">Sahel · Horn of Africa · Southern Africa · ~1.2B people</div>
+        <p>Agricultural collapse risk highest globally — rain-fed staples (maize, sorghum, millet) facing 20-50% yield declines. Sahel rainfall variability increasing; eastern Africa drought compounding pastoralist conflict. Heat affects outdoor labour productivity, which is most of the labour force in many countries.</p>
+        <div class="impact-row">
+          <div>2°C impact<strong>20-30% staple yield loss</strong></div>
+          <div>3°C impact<strong>~150M food-insecure additional</strong></div>
+        </div>
+      </div>
+
+      <div class="geo">
+        <h3 class="geo-name">Pacific Island <em>states</em></h3>
+        <div class="geo-meta">Tuvalu · Kiribati · Marshall Islands · Maldives · ~10M people</div>
+        <p>Existence-level threat. Sea-level rise of 1m makes substantial portions of low-lying atolls uninhabitable. Salinisation of freshwater lenses precedes flooding. Some nations (Tuvalu, Kiribati) are already preparing for population relocation. Loss-and-damage finance is operationally inadequate to the scale of need.</p>
+        <div class="impact-row">
+          <div>2°C impact<strong>Several states uninhabitable</strong></div>
+          <div>3°C impact<strong>Sovereign existence in question</strong></div>
+        </div>
+      </div>
+
+      <div class="geo">
+        <h3 class="geo-name">Mediterranean <em>basin</em></h3>
+        <div class="geo-meta">Southern Europe · North Africa · Levant · ~530M people</div>
+        <p>Warming ~50% faster than global average. Drought intensification, fire-season expansion, agricultural stress, tourism impact. Wildfire smoke already a public-health crisis annually. Cross-Mediterranean migration pressure rising as North African conditions deteriorate.</p>
+        <div class="impact-row">
+          <div>2°C impact<strong>30% drought-frequency rise</strong></div>
+          <div>3°C impact<strong>Agricultural unviability in zones</strong></div>
+        </div>
+      </div>
+
+      <div class="geo">
+        <h3 class="geo-name">American <em>West</em></h3>
+        <div class="geo-meta">California · Pacific Northwest · Southwest · ~80M people</div>
+        <p>Megadrought conditions since 2000 — driest 22-year period in 1,200 years. Wildfire size and severity unprecedented. Colorado River basin under structural water shortage. Heat dome events killing thousands. Insurance markets withdrawing from fire-prone zones — a financial-system signal of climate stress.</p>
+        <div class="impact-row">
+          <div>2°C impact<strong>Persistent drought regime</strong></div>
+          <div>3°C impact<strong>Major water-system restructure</strong></div>
+        </div>
+      </div>
+
+      <div class="geo">
+        <h3 class="geo-name">The <em>Arctic</em></h3>
+        <div class="geo-meta">Indigenous communities · Russia · Canada · Greenland · Alaska · Scandinavia</div>
+        <p>Warming at ~3.5× global average. Sea ice in collapse — ice-free summers near-certain by 2050. Permafrost thaw destabilising infrastructure across northern Russia and Alaska. Indigenous food systems and ways of life facing transformation. New shipping routes, new resource competition, new geopolitical pressure.</p>
+        <div class="impact-row">
+          <div>2°C impact<strong>Ice-free summers permanent</strong></div>
+          <div>3°C impact<strong>Permafrost release accelerated</strong></div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="body">A consistent thread: <strong>the worst impacts fall first and hardest on populations least responsible for emissions.</strong><sup class="cite">21,22</sup> Bangladesh has contributed ~0.5% of cumulative emissions and faces some of the highest displacement risk.<sup class="cite">22</sup> Sub-Saharan Africa has contributed ~3% and faces some of the highest agricultural collapse risk. Pacific island states have contributed essentially zero and face existential threats. The geography of harm and the geography of cause are inverted. This is not a side issue. It is the central political-economy fact that determines whether mitigation and adaptation finance flows operate at the scale required.</p>
+  </section>
+
+  <!-- §09 — SKEPTICAL POSITION -->
+  <section class="section reveal">
+    <div class="section-tag">§ 09 — Engaging the Skeptical Position</div>
+    <h2 class="section-title">The "hoax" narrative is <em>gaining ground.</em> Five claims travel under that banner — and they require <em>five different</em> responses.</h2>
+    <p class="lead">Climate skepticism is rising in 2026 — in polling, in political coalitions, in cultural posture. The honest response is not dismissal. Some skeptical claims are weak, some have a kernel of truth, and one is largely correct. Treating them as a single bloc is what produces unproductive conversations. This section disaggregates the position, engages each claim on its own terms, and concedes what is conceded by the science already.</p>
+
+    <div class="skeptic-intro">
+      <div class="skeptic-intro-tag">Why this section exists</div>
+      <p>A document built on data should be willing to engage the strongest version of the opposing view rather than the weakest. The five claims below are real — they appear in commentary, on social media, in skeptical institutional reports, and in political discourse. <em>The temperature record, the CO₂ measurements, and the warming itself are not seriously contested at the institutional scientific level. What is contested is climate sensitivity, model accuracy, policy efficacy, and political motive.</em> A serious response distinguishes the two.</p>
+    </div>
+
+    <div class="claim-block">
+      <div class="claim-num"><strong>Claim 01</strong> · The data itself</div>
+      <div class="claim">
+        <h4>The temperature record is manipulated by adjustments and station selection.</h4>
+        <p>Surface temperature stations have been adjusted, dropped, urbanised, and reanalysed. Therefore the warming signal is artefact, not physical.</p>
+      </div>
+      <div class="response">
+        <div class="response-tag">Response · Refuted by independent replication</div>
+        <p>Eight independent global temperature datasets — NOAA, NASA GISS, Berkeley Earth, HadCRUT5, Copernicus ERA5, JRA-3Q, DCENT, CMST — use different methodologies, station networks, ocean data, and interpolation approaches.<sup class="cite">4,5,13,15</sup> They converge within ~0.1°C on annual values.<sup class="cite">4</sup> Berkeley Earth was specifically funded by Koch-related sources to apply skeptical scrutiny to the surface record and concluded that prior estimates were essentially correct.<sup class="cite">15</sup></p>
+        <p>Satellite records (UAH, RSS) measure the lower atmosphere independently of surface stations and confirm the warming trend.<sup class="cite">14</sup> The UAH dataset is run by Roy Spencer and John Christy — both publicly skeptical of climate <em>policy</em> — and still shows ~+0.15°C/decade warming since 1979.<sup class="cite">14</sup> <strong>If the surface record were manipulated, the satellite record would diverge from it. They agree.</strong></p>
+        <p>The hypothesis that this represents coordinated international fraud requires belief that institutions in geopolitically hostile blocs (NOAA in the US, Hadley Centre in the UK, JMA in Japan, Berkeley Earth privately funded, ECMWF as an intergovernmental body) are all conspiring to produce the same result while actively trying to falsify each other's work. The hypothesis fails Occam.</p>
+        <span class="verdict fail">Verdict · Claim fails</span>
+      </div>
+    </div>
+
+    <div class="claim-block">
+      <div class="claim-num"><strong>Claim 02</strong> · The physics</div>
+      <div class="claim">
+        <h4>CO₂ doesn't drive warming the way models say it does.</h4>
+        <p>Climate sensitivity is overstated. Feedback assumptions are unverified. The physical mechanism connecting CO₂ to global temperature is not as direct as advocates claim.</p>
+      </div>
+      <div class="response">
+        <div class="response-tag">Response · Kernel of legitimate uncertainty in an established framework</div>
+        <p>There is a real and ongoing scientific debate about climate sensitivity — the warming per doubling of CO₂. The IPCC AR6 range is 2.5–4.0°C (central estimate 3°C), narrower than earlier assessments but not converged.<sup class="cite">6</sup> Some recent papers argue for the lower end; others for the higher. <strong>This is a legitimate area of active research.</strong></p>
+        <p>But the basic radiative physics is not contested. CO₂ absorbs infrared radiation in specific spectral bands — this was established by John Tyndall in 1859,<sup class="cite">26</sup> older than evolutionary biology, predating quantum mechanics. The mechanism is observable in laboratory spectroscopy, in satellite measurements of outgoing radiation, in paleoclimate records, and in the specific spectral signature observable from orbit.<sup class="cite">6</sup></p>
+        <p>The question being debated is "how strong are the feedbacks (water vapour, clouds, ice albedo, lapse rate)?" — not "is there a physical link between CO₂ and warming?" The latter has been settled science for over a century. The former has a real uncertainty range that the IPCC publishes transparently.<sup class="cite">6</sup></p>
+        <span class="verdict partial">Verdict · Partially legitimate · Within accepted bounds</span>
+      </div>
+    </div>
+
+    <div class="claim-block">
+      <div class="claim-num"><strong>Claim 03</strong> · The models</div>
+      <div class="claim">
+        <h4>Climate models run hot. Predictions have systematically overshot reality.</h4>
+        <p>Models have been calibrated to dramatic outcomes. Several specific predictions have failed. Therefore models cannot be relied upon for policy.</p>
+      </div>
+      <div class="response">
+        <div class="response-tag">Response · Real critique applies to scenario inputs, not core physics</div>
+        <p>This claim has real substance and deserves engagement. A subset of CMIP6 climate models does run systematically hotter than historical observation supports.<sup class="cite">6</sup> The IPCC AR6 explicitly downweights these "hot models" rather than averaging them naively — a methodological correction that came partly from skeptical scrutiny working as intended.<sup class="cite">6,28</sup></p>
+        <p>The Pielke Jr. critique that RCP 8.5 was being used as "business as usual" when it was always a worst-case bookmark is now mainstream.<sup class="cite">27,28</sup> Coal-intensive futures that scenario describes are increasingly implausible given the cost collapse of renewables.<sup class="cite">28</sup> <strong>Climate communicators who continued treating RCP 8.5 as the baseline after ~2018 were doing science a disservice.</strong></p>
+        <p>However: the broader claim that "models can't predict climate" runs into the inconvenient track record. The 1979 Charney Report, produced before most modern computing, predicted 3°C ± 1.5°C per CO₂ doubling.<sup class="cite">25</sup> That estimate has held up. Hansen's 1988 Senate testimony projected ~1°C warming by 2020.<sup class="cite">24</sup> The actual figure: ~1.2°C.<sup class="cite">4</sup> Models are imperfect tools that have nonetheless produced testable predictions that came true within their stated uncertainty ranges.</p>
+        <span class="verdict partial">Verdict · Real critique of scenarios · Core projections held up</span>
+      </div>
+    </div>
+
+    <div class="claim-block">
+      <div class="claim-num"><strong>Claim 04</strong> · The policy</div>
+      <div class="claim">
+        <h4>Climate policy is being used as cover for unrelated political agendas.</h4>
+        <p>"Climate action" has become a vehicle for regulatory expansion, industrial protectionism, ESG-style compliance theatre, lifestyle prescription, and energy restriction on developing countries.</p>
+      </div>
+      <div class="response">
+        <div class="response-tag">Response · Substantially correct — and the strongest skeptical argument</div>
+        <p>This is the strongest version of the skeptical position and it deserves to be conceded honestly rather than waved away. <strong>Some "climate policy" genuinely is being used as a vehicle for things that have little to do with the carbon budget.</strong> Carbon offset markets have been exposed as substantially fraudulent in multiple investigations.<sup class="cite">23</sup> ESG-branded investment products have routinely underperformed and produced compliance theatre rather than emissions reduction. Border carbon adjustments have become protectionist instruments. Energy-restriction policies imposed on developing countries by wealthy emitters have raised legitimate equity objections.</p>
+        <p>The honest response: yes, much climate policy is poorly designed, badly targeted, captured by incumbents, or used as cover for adjacent agendas. The physical science remains independent of this. The fact that some policy responses are bad does not make the underlying data wrong — but it does explain why the institutional climate movement has lost credibility when it appears to endorse every policy flying a green flag.</p>
+        <p>The intellectually defensible centre-right or libertarian position is precisely this distinction: <em>the warming is real, the urgency is real, but the optimal response is technology-led rather than restriction-led, market-based rather than mandate-based, and many specific policies sold as "climate action" should be opposed on their actual merits.</em> That position is defensible. Bundling it with "the warming is fake" gives up the credibility needed to make the policy critique.</p>
+        <span class="verdict legitimate">Verdict · Largely correct · Distinct from the science</span>
+      </div>
+    </div>
+
+    <div class="claim-block">
+      <div class="claim-num"><strong>Claim 05</strong> · The conspiracy</div>
+      <div class="claim">
+        <h4>The whole thing is invented to control human behaviour.</h4>
+        <p>Climate science is a coordinated fraud, sustained for decades, to expand state power and restrict individual freedom.</p>
+      </div>
+      <div class="response">
+        <div class="response-tag">Response · Fails on prediction order alone</div>
+        <p>The conspiracy hypothesis requires belief that thousands of researchers across hostile geopolitical blocs, competing institutions, and ideologically opposed governments are coordinating a fraud — and have been since the 1970s, before anyone could have known what the policy implications would be.</p>
+        <p>James Hansen's 1988 Senate testimony predicted ~1°C of warming by 2020.<sup class="cite">24</sup> The actual outcome: 1.2°C.<sup class="cite">4</sup> <strong>That prediction was made before the policy infrastructure existed to "control behaviour" via climate.</strong> Charney's 1979 prediction came earlier still,<sup class="cite">25</sup> in a report commissioned by the Carter administration before climate was a partisan issue anywhere. The Soviet Academy of Sciences was publishing on greenhouse warming in the 1960s, hardly aligned with any Western political agenda.</p>
+        <p>The conspiracy hypothesis cannot account for predictions that came true <em>before</em> the alleged motive existed, made by institutions with no shared political alignment, in fields where falsifying a competing institution's work is a primary professional incentive. It is the version of the skeptical position with the weakest factual base and the most damaging effect on the more defensible versions above.</p>
+        <span class="verdict fail">Verdict · Claim fails</span>
+      </div>
+    </div>
+
+    <h3 class="subhead">If the hoax claim were physically true, <em>specific observable things</em> would also be true.</h3>
+    <p class="body">Climate is unusual among contested scientific questions in that the data is measured by many independent instruments operated by many independent institutions. The hoax hypothesis makes specific observable predictions that can be tested. Below are seven such predictions, each of which would have to be true for the hoax claim to hold. None of them are.</p>
+
+    <div class="tests">
+      <p class="tests-intro">If warming were a hoax or substantially overstated, the following independently-measured phenomena would not be observed. Each is measured by a different instrument, often a different country, frequently by skeptical or independent investigators.</p>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Satellite atmospheric records would not match surface stations.</strong>Surface and satellite use entirely different physical principles and instruments.</div>
+        <div class="test-result">UAH satellite: +0.15°C/decade<br/>Matches surface trend<sup class="cite">14</sup></div>
+      </div>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Ocean heat content would not be rising.</strong>Measured globally by the Argo float network, deployed since 2000s.</div>
+        <div class="test-result">~14 zettajoules/year absorbed<br/>~5 Hiroshima-bombs/sec equivalent<sup class="cite">16</sup></div>
+      </div>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Reference glaciers would show stable mass balance.</strong>WGMS tracks 40+ reference glaciers worldwide.</div>
+        <div class="test-result">Every monitored glacier losing mass<br/>Cumulative loss unprecedented<sup class="cite">11</sup></div>
+      </div>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Arctic sea ice extent would be stable or growing.</strong>Measured by multiple satellite systems independently since 1979.</div>
+        <div class="test-result">~13% decline per decade<br/>September minimum trending down<sup class="cite">12</sup></div>
+      </div>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Multiple CO₂ monitoring stations would diverge.</strong>Mauna Loa, South Pole, Cape Grim, Alert, Samoa all measure independently.</div>
+        <div class="test-result">All show identical trend<br/>~430 ppm 2025 peak globally<sup class="cite">1,2</sup></div>
+      </div>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Atmospheric CO₂ wouldn't show fossil-fuel isotope signature.</strong>Carbon-13 ratio reveals whether CO₂ is fossil-derived.</div>
+        <div class="test-result">δ¹³C unambiguously fossil<br/>Volcanic and natural sources excluded<sup class="cite">1,9</sup></div>
+      </div>
+
+      <div class="test-row">
+        <div class="test-claim"><strong>Sea level rise would be flat or non-accelerating.</strong>Measured by tide gauges (since 1880s) and satellite altimetry (since 1993).</div>
+        <div class="test-result">~3.4 mm/year currently<br/>Accelerating since 1990s<sup class="cite">6,10</sup></div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Why the narrative is gaining strength <em>despite</em> the data.</h3>
+    <p class="body">If the physical evidence is this consistent, why is climate skepticism becoming more politically powerful in 2026 rather than less? The honest answer is that the politics has moved while the science has not. Several real factors have produced this.</p>
+
+    <p class="body"><strong>The cost of mitigation has become tangible.</strong> For a decade, "climate action" mostly meant abstract pledges and incremental efficiency. Now it means heat-pump mandates, internal-combustion-vehicle phase-outs, gas appliance restrictions, building code expansions, and dietary guidance. People who supported climate action in the abstract are pushing back as concrete bills arrive. This is not evidence the science is wrong; it is evidence the politics is hard.</p>
+
+    <p class="body"><strong>Mitigation has been oversold and underdelivered simultaneously.</strong> Net-zero pledges from corporations and governments have been routinely missed or quietly walked back. Carbon offset markets have been exposed as substantially fraudulent. ESG-branded products have underperformed. The gap between climate rhetoric and climate delivery has widened, and the public has noticed.</p>
+
+    <p class="body"><strong>Alarmist communication has cried wolf at high frequency.</strong> Specific predictions of imminent doom — "ice-free Arctic by 2013," "twelve years to save the planet," "climate refugee crisis by 2010" — have either failed or been misattributed to the IPCC when they came from advocates. Each falsified prediction reduces credibility, even when the underlying science was more cautious. The IPCC itself has consistently been more conservative than its public translators. That distinction has been lost in the credibility erosion.</p>
+
+    <p class="body"><strong>Elite hypocrisy is more visible than ever.</strong> COP attendance via private jet. Climate advocates with multiple homes. ESG fund managers holding oil-major equity. None of this falsifies the physics. All of it corrodes public trust in the institutional climate movement. The public reads behaviour, not statements.</p>
+
+    <p class="body"><strong>Energy security shocks reshaped the politics.</strong> The 2022 Russia-Ukraine energy crisis revealed how dependent the European green transition was on Russian gas as a bridge fuel. Industrial countries facing real economic stress have rolled back climate commitments. The picture of "climate vs. economic security" hardened in a way that was not visible during the abundance era.</p>
+
+    <p class="body"><strong>The actual policy response has been incoherent.</strong> Germany shut down nuclear plants while burning lignite. The US passed major climate spending while expanding fossil-fuel leasing. The EU built carbon-border-adjustment mechanisms while delaying internal carbon pricing. The same institutions calling climate an emergency are not behaving as if it is. The public — correctly — concludes that something does not add up.</p>
+
+    <div class="insight" data-label="THE UNCOMFORTABLE TWO-TRUTH POSITION">
+      <p>What is happening in 2026 is unusual: the science has become <em>more</em> certain even as the political coalition for action has weakened. The atmospheric measurements continue to rise. The ocean continues to warm. The ice continues to melt. The sea continues to rise. None of this responds to political reaction. <strong>The atmosphere does not vote.</strong></p>
+      <p style="margin-top:18px">Simultaneously, much of what has been sold as "climate policy" has been bad — captured, incoherent, hypocritical, regressive, or designed for adjacent purposes. The public response to that policy failure is reasonable. The mistake the skeptical movement makes is generalising from "the policy is bad" to "the science is fake." The mistake the climate movement makes is generalising from "the science is real" to "all the policy is therefore good." Both moves discard distinctions that matter.</p>
+    </div>
+
+    <h3 class="subhead">What a serious skeptic and a serious scientist should <em>both</em> be able to agree on.</h3>
+    <p class="body">Five points emerge from the disaggregation above. None are particularly controversial when stated cleanly. All of them are routinely lost when the conversation reduces to "warming is real" versus "warming is a hoax."</p>
+
+    <p class="body"><strong>One.</strong> The temperature record, the atmospheric CO₂ measurements, the ice loss, the ocean warming, and the sea level rise are well-established empirical facts measured by many independent instruments operated by many independent institutions. These are not contested at the institutional scientific level. Skeptics who argue otherwise are arguing against several centuries of accumulated radiative physics and modern instrumentation, with no comparable evidence base behind the opposing claim.</p>
+
+    <p class="body"><strong>Two.</strong> Climate sensitivity, model accuracy, regional projections, and tipping-point thresholds have real uncertainty ranges. The IPCC publishes these transparently. Skeptics who emphasise this uncertainty are engaging real science. Climate communicators who pretend the uncertainty is smaller than it is are doing science a disservice.</p>
+
+    <p class="body"><strong>Three.</strong> Much policy sold as "climate action" is poorly designed, captured by incumbents, used for adjacent purposes, or built on accounting fictions like uncosted offsets. The strongest skeptical critique is at the policy level, not the physics level. Conceding this strengthens the science conversation, not weakens it.</p>
+
+    <p class="body"><strong>Four.</strong> The optimal response is contested across reasonable people. Technology-led versus regulation-led. Market-based versus mandate-based. Nuclear-inclusive versus nuclear-excluding. Geoengineering-research-permissive versus geoengineering-research-prohibitive. Adaptation-emphasising versus mitigation-emphasising. These are honest disagreements about what to do, downstream of an honest agreement about what is happening.</p>
+
+    <p class="body"><strong>Five.</strong> The right question to ask in either direction is: <em>what evidence would change my mind?</em> Anyone — skeptic or advocate — who cannot specify the observation that would move their position is no longer doing epistemology. They are doing identity politics. The data in §01 through §08 of this document represents observations that should move positions in both directions. The atmospheric numbers are what they are.</p>
+  </section>
+
+  <!-- §10 — WHAT THE NUMBERS DEMAND -->
+  <section class="section reveal">
+    <div class="section-tag">§ 10 — What the Numbers Demand</div>
+    <h2 class="section-title">What follows from the data — without <em>recommending</em> any particular politics.</h2>
+    <p class="lead">This document is data-led, not prescriptive. But certain conclusions follow from the preceding sections with little ambiguity. They are not policy preferences. They are arithmetic consequences of the numbers, the cost curves, and the physical thresholds documented above.</p>
+
+    <p class="body">First: <strong>1.5°C in long-term average terms is no longer reachable</strong>. The remaining carbon budget is exhausted within roughly seven years at current emission rates, and emissions are not yet falling. UNEP's 2025 assessment that "even theoretical routes" to 1.5°C are closed is the honest baseline.<sup class="cite">7</sup> The relevant question is no longer whether we exceed 1.5°C — it is how far past and for how long.</p>
+
+    <p class="body">Second: <strong>every fraction of a degree avoided is exponentially more valuable than the last</strong>. 1.7°C is materially better than 2.0°C. 2.0°C is materially better than 2.5°C. 2.5°C is materially better than 3.0°C. The damage function is convex; the value of mitigation is convex in the same direction.<sup class="cite">18,19</sup> "1.5°C is dead, why bother" is the wrong inference from the data. The right inference is that the marginal value of action has gone up, not down.</p>
+
+    <p class="body">Third: <strong>two-thirds of required mitigation is available at negative or low cost</strong>. Energy efficiency, methane regulation, solar/wind/storage deployment, EV transition — these are not blocked by economics.<sup class="cite">17,20</sup> They are blocked by regulatory friction, capital allocation patterns, and political resistance to displacing incumbents. The "cheap" mitigation is not being done. The "expensive" mitigation (industrial heat, aviation, residual emissions) matters for the last 20-30%, but is not the current binding constraint.</p>
+
+    <p class="body">Fourth: <strong>adaptation has consistently positive returns</strong>. 4:1 to 10:1 benefit-cost ratios are routine.<sup class="cite">21</sup> The adaptation finance gap is roughly 10× — current flows of $30-40B/yr versus required $300-400B/yr by 2030.<sup class="cite">7,21</sup> This gap is not a moral footnote; it is the operational shortfall between what is being built and what the science demands. Closing it is the most consequential financial decision of the next decade.</p>
+
+    <p class="body">Fifth: <strong>some warming and some damage are already locked in</strong>. Sea-level rise of 0.3-0.6m by 2100 is committed even with rapid action.<sup class="cite">6,10</sup> Coral systems are largely past saving. Mountain glaciers will be 50%+ depleted.<sup class="cite">11</sup> Cultivation zones will continue shifting. Climate migration of tens of millions per decade is already underway.<sup class="cite">22</sup> The honest framing is that part of the response is no longer about prevention — it is about orderly accommodation of harm rather than chaotic one. Adaptation finance, migration governance, and loss-and-damage compensation are the operational tools.</p>
+
+    <p class="body">Sixth: <strong>the geography of harm and the geography of cause are inverted</strong>. The populations facing the largest impacts have contributed least to emissions. Without finance flows that recognise this, the political coalition required for sustained action breaks. This is not idealistic framing — it is the operational fact that has caused every COP since 2009 to focus on climate finance because the negotiation cannot progress otherwise.</p>
+
+    <p class="body">Seventh: <strong>tipping cascade probabilities are non-zero and rising</strong>. AMOC slowdown, West Antarctic Ice Sheet collapse, Amazon dieback, permafrost release, coral system loss — none have known precise thresholds, but all are in the range of plausible warming this century. Once triggered, none are reversible at policy-relevant timescales. This is the strongest single argument for holding warming as low as physically achievable.</p>
+
+    <p class="body">Eighth and final: <strong>the data does not prescribe a specific political path</strong>. Multiple combinations of carbon pricing, regulation, public investment, technology pluralism (including nuclear, CCS, geoengineering research), trade architecture, and finance flows are consistent with the science. Reasonable people disagree about the mix. They cannot reasonably disagree about the numbers above. The conversation about *how* must rest on shared acknowledgement of *what*. This document is an attempt at the *what*.</p>
+  </section>
+
+  <section class="pull reveal">
+    <blockquote>The atmospheric budget is the only debt that cannot be refinanced. We are the generation that runs the deficit. We are also the only generation that still has time to determine the size of it.</blockquote>
+    <div class="pull-attr">§ Core Thesis</div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="section reveal">
+    <div class="section-tag">§ 11 — The Honest Frame</div>
+    <h2 class="section-title">The conversation we actually <em>need to have</em>.</h2>
+    <p class="lead">Climate communication has spent thirty-five years cycling between alarm and denial. Both are wrong framings for where the data has actually arrived. Alarm produces fatigue and inaction. Denial requires ignoring the longest, most-verified continuous physical record in modern science. The honest middle is harder and more useful: we are past avoidance. We are inside the early consequences. The remaining decisions determine how far the damage extends.</p>
+
+    <p class="body">The eleven warmest years on record are the eleven most recent.<sup class="cite">5</sup> Atmospheric CO₂ is at a level not seen in two million years.<sup class="cite">2</sup> The Paris 1.5°C target is mathematically out of reach as a long-term average.<sup class="cite">7</sup> The current-policy trajectory is roughly 2.7-3.1°C.<sup class="cite">8</sup> Several tipping points are near, and one or two may already be crossed.<sup class="cite">29</sup> None of this is contested at the scientific level. Most of it is barely visible in mainstream political conversation.</p>
+
+    <p class="body">The numbers also point to a different conclusion than the one alarm framing produces: the situation is bad and getting worse, but the marginal value of action has risen, not fallen. Two-thirds of required mitigation is available cheap. Adaptation pays back 4-10× routinely. The cost-benefit math has improved as renewable costs collapsed. The political-economy problem — who pays, who benefits, who is displaced from incumbent industries — is real and harder than the technical problem. But the technical and economic problem is no longer the binding constraint.</p>
+
+    <p class="body">This document has tried to do one thing: lay out the numbers, the trajectories, the consequences, the cost curves, the geography, and the tipping points clearly enough that someone reading carefully can reach their own conclusions without being pushed toward any particular politics. The data does not need advocacy. It needs to be visible. Most of what political conversation contests is downstream of arithmetic that is not seriously disputed.</p>
+
+    <p class="body">What follows from the data is uncomfortable for almost every political tradition. Conservative reluctance to discount fossil-fuel incumbency is incompatible with the math. Progressive resistance to nuclear and technology-pluralism is incompatible with the math. Centrist preference for incremental, gradual response is incompatible with the math. <strong>The data demands rapid, sustained, technology-plural action with substantial financial flows to vulnerable populations and substantial adaptation investment everywhere.</strong> No mainstream political tradition has fully reconciled to this. The decades ahead will, one way or another, force the reconciliation.</p>
+
+    <p class="body">The defining numbers are simple. The remaining 1.5°C budget exhausts in seven years at current rates. The 2°C budget gives roughly twenty-five. The 3°C budget gives until the end of the century. Each is what we have to spend. Each is what we are spending. Each is what we will have spent — the only question is how, and on what, and for whom.</p>
+  </section>
+
+  <!-- §12 — REFERENCES -->
+  <section class="section reveal">
+    <div class="section-tag">§ 12 — References</div>
+    <h2 class="section-title">Sources, datasets, and <em>primary literature</em>.</h2>
+    <p class="refs-intro">Every load-bearing numerical claim in this document is anchored to a source below. The references include institutional datasets (NOAA, NASA, Copernicus, WMO), peer-reviewed assessment reports (IPCC AR6), financial-sector climate analyses (NGFS, Swiss Re, IEA), and the primary scientific literature where specific claims required it. <strong>All sources are publicly accessible.</strong> The reader is encouraged to verify any specific figure independently — that is the test the document is designed to pass.</p>
+
+    <!-- PRIMARY DATA: ATMOSPHERIC CO2 -->
+    <div class="ref-group">
+      <div class="ref-group-label">Atmospheric CO₂ Measurements</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[1]</div>
+          <div class="ref-text"><strong>NOAA Global Monitoring Laboratory.</strong> <em>Trends in Atmospheric Carbon Dioxide — Mauna Loa.</em> Continuous record since 1958. <span class="url">gml.noaa.gov/ccgg/trends/</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[2]</div>
+          <div class="ref-text"><strong>Scripps Institution of Oceanography.</strong> <em>The Keeling Curve.</em> Annual carbon dioxide peak exceeded 430 ppm at Mauna Loa, May 2025 — highest in over 2 million years. UC San Diego, 2025. <span class="url">keelingcurve.ucsd.edu</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[3]</div>
+          <div class="ref-text"><strong>Met Office.</strong> <em>Atmospheric CO₂ Forecast 2026.</em> Projected 429.4 ± 0.6 ppm annual mean at Mauna Loa, 2026. Hadley Centre, February 2026. <span class="url">metoffice.gov.uk/research/climate/seasonal-to-decadal/seasonal-forecast/forecasts/co2-forecast</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPERATURE RECORDS -->
+    <div class="ref-group">
+      <div class="ref-group-label">Global Temperature Datasets</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[4]</div>
+          <div class="ref-text"><strong>World Meteorological Organization.</strong> <em>State of the Global Climate 2024.</em> Confirms 2024 as first calendar year exceeding 1.5°C above 1850–1900 average (1.55 ± 0.13°C). March 2025. <span class="url">wmo.int/publication-series/state-of-global-climate</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[5]</div>
+          <div class="ref-text"><strong>Copernicus Climate Change Service (C3S).</strong> <em>Global Climate Highlights 2025.</em> Confirms 2023–2025 three-year average exceeded 1.5°C above preindustrial — first such period in instrumental record. ECMWF, January 2026. <span class="url">climate.copernicus.eu</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[13]</div>
+          <div class="ref-text"><strong>NASA Goddard Institute for Space Studies.</strong> <em>GISS Surface Temperature Analysis (GISTEMP v4).</em> Independent global temperature dataset since 1880. <span class="url">data.giss.nasa.gov/gistemp/</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[14]</div>
+          <div class="ref-text"><strong>Spencer, R.W., Christy, J.R. &amp; Braswell, W.D.</strong> <em>UAH Version 6 Global Satellite Temperature Products.</em> Lower-troposphere temperature record from satellite microwave sensors since 1979. University of Alabama in Huntsville. <span class="url">nsstc.uah.edu/climate/</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[15]</div>
+          <div class="ref-text"><strong>Rohde, R. et al.</strong> <em>Berkeley Earth Surface Temperature Project.</em> Independently funded land/ocean temperature dataset originally designed to test prior records under skeptical scrutiny; confirmed broader temperature trend. <span class="url">berkeleyearth.org</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IPCC ASSESSMENTS -->
+    <div class="ref-group">
+      <div class="ref-group-label">IPCC Assessment Reports</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[6]</div>
+          <div class="ref-text"><strong>IPCC.</strong> <em>Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report.</em> Masson-Delmotte, V. et al. (eds.). Cambridge University Press. Climate sensitivity range 2.5–4.0°C; remaining carbon budget; ice-sheet and ocean response. <span class="url">ipcc.ch/report/ar6/wg1/</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[10]</div>
+          <div class="ref-text"><strong>IPCC.</strong> <em>Climate Change 2023: Synthesis Report.</em> Sixth Assessment Synthesis. Lee, H. &amp; Romero, J. (eds.). Geneva, IPCC. Regional impact projections; tipping point assessments; warming-impact pathways. <span class="url">ipcc.ch/report/ar6/syr/</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[21]</div>
+          <div class="ref-text"><strong>IPCC.</strong> <em>Climate Change 2022: Impacts, Adaptation and Vulnerability. Contribution of Working Group II to the Sixth Assessment Report.</em> Pörtner, H.-O. et al. (eds.). Cambridge University Press. Adaptation benefit-cost ratios; regional vulnerability; loss and damage frameworks. <span class="url">ipcc.ch/report/ar6/wg2/</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERNATIONAL POLICY ASSESSMENTS -->
+    <div class="ref-group">
+      <div class="ref-group-label">Policy &amp; Trajectory Assessments</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[7]</div>
+          <div class="ref-text"><strong>UN Environment Programme.</strong> <em>Emissions Gap Report 2025.</em> Statement that "the relentless rise in emissions since 2020 rules out even theoretical routes to 1.5°C"; estimated NDC gap; adaptation finance gap quantification. UNEP, November 2025. <span class="url">unep.org/resources/emissions-gap-report-2025</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[8]</div>
+          <div class="ref-text"><strong>Climate Action Tracker.</strong> <em>Warming Projections 2025.</em> Current-policy trajectory (~2.7–3.1°C), pledges scenario (~2.4°C), optimistic 1.5°C-compatible scenarios. Climate Analytics &amp; NewClimate Institute. <span class="url">climateactiontracker.org</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[17]</div>
+          <div class="ref-text"><strong>International Energy Agency.</strong> <em>Net Zero by 2050: A Roadmap for the Global Energy Sector.</em> Required ~$3.5 trillion/year incremental investment to 2050 for 1.5°C-compatible pathway; sectoral mitigation costs. IEA, updated 2025. <span class="url">iea.org/reports/net-zero-by-2050</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECONOMIC IMPACT ASSESSMENTS -->
+    <div class="ref-group">
+      <div class="ref-group-label">Economic &amp; Financial-Sector Analyses</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[18]</div>
+          <div class="ref-text"><strong>Network for Greening the Financial System.</strong> <em>NGFS Climate Scenarios for Central Banks and Supervisors.</em> Cumulative GDP impact estimates by scenario; transition risk frameworks. NGFS, latest update 2024. <span class="url">ngfs.net/en/ngfs-climate-scenarios</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[19]</div>
+          <div class="ref-text"><strong>Swiss Re Institute.</strong> <em>The Economics of Climate Change: No Action Not an Option.</em> Estimated cumulative global GDP losses by warming scenario; convex damage function. Swiss Re Group, 2021 with updates. <span class="url">swissre.com/institute</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[20]</div>
+          <div class="ref-text"><strong>McKinsey &amp; Company.</strong> <em>Global Greenhouse Gas Abatement Cost Curves.</em> Sectoral marginal abatement cost analysis; foundation for "negative-cost" and "low-cost" mitigation categorisation. Multiple updates from 2009 onward. <span class="url">mckinsey.com</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHYSICAL SYSTEM MEASUREMENTS -->
+    <div class="ref-group">
+      <div class="ref-group-label">Physical System Measurements</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[9]</div>
+          <div class="ref-text"><strong>NOAA Climate.gov.</strong> <em>Climate Change: Atmospheric Carbon Dioxide.</em> Ice-core CO₂ record (Lüthi et al. 2008, via NOAA NCEI Paleoclimatology Program); 800,000-year context; isotopic fingerprinting of fossil-fuel CO₂. <span class="url">climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[11]</div>
+          <div class="ref-text"><strong>World Glacier Monitoring Service (WGMS).</strong> <em>Global Glacier Mass Balance Reference Network.</em> Cumulative mass balance of 40+ reference glaciers worldwide; sustained mass loss documented across all monitored sites. University of Zürich. <span class="url">wgms.ch</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[12]</div>
+          <div class="ref-text"><strong>National Snow and Ice Data Center.</strong> <em>Arctic Sea Ice Extent and Concentration Index.</em> Satellite-based sea ice measurements since 1979; ~13% per-decade September decline. University of Colorado Boulder. <span class="url">nsidc.org/arcticseaicenews/</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[16]</div>
+          <div class="ref-text"><strong>Argo Programme.</strong> <em>Global Ocean Observation via Profiling Floats.</em> Ocean heat content measurement; ~14 zettajoules/year absorption rate. International programme of ~4,000 floats. <span class="url">argo.ucsd.edu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADAPTATION & MIGRATION -->
+    <div class="ref-group">
+      <div class="ref-group-label">Adaptation, Migration &amp; Finance</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[22]</div>
+          <div class="ref-text"><strong>World Bank.</strong> <em>Groundswell Part 2: Acting on Internal Climate Migration.</em> Projected 216 million internal climate migrants by 2050 in mid-range scenarios; regional disaggregation. World Bank Group, 2021. <span class="url">openknowledge.worldbank.org</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[23]</div>
+          <div class="ref-text"><strong>CDP &amp; investigative journalism.</strong> <em>Analyses of voluntary carbon market integrity.</em> Multiple investigations including The Guardian / Die Zeit / SourceMaterial joint investigation of Verra-certified offsets (2023); CDP and Compensate analyses showing widespread offset over-crediting. <span class="url">cdp.net</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORICAL PREDICTIONS -->
+    <div class="ref-group">
+      <div class="ref-group-label">Historical Climate Predictions &amp; Foundational Science</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[24]</div>
+          <div class="ref-text"><strong>Hansen, J.E.</strong> <em>Testimony to the United States Senate Committee on Energy and Natural Resources.</em> NASA GISS, June 23, 1988. Projected ~1°C global warming by 2020; outcome ~1.2°C. Published in subsequent scientific reviews of forecast accuracy. </div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[25]</div>
+          <div class="ref-text"><strong>Charney, J.G. et al.</strong> <em>Carbon Dioxide and Climate: A Scientific Assessment.</em> National Academy of Sciences Climate Research Board, 1979. The "Charney Report" — predicted 3°C ± 1.5°C per CO₂ doubling, an estimate that has remained within IPCC bounds across all subsequent assessments. <span class="url">nap.nationalacademies.org</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[26]</div>
+          <div class="ref-text"><strong>Tyndall, J.</strong> <em>On the Absorption and Radiation of Heat by Gases and Vapours.</em> Philosophical Transactions of the Royal Society, 1859. First experimental demonstration of selective infrared absorption by CO₂ and water vapour — establishing the physical mechanism of the greenhouse effect.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENARIO CRITIQUE & TIPPING POINTS -->
+    <div class="ref-group">
+      <div class="ref-group-label">Scenario Critique &amp; Tipping Points</div>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-num">[27]</div>
+          <div class="ref-text"><strong>Pielke, R. Jr.</strong> <em>Multiple commentaries on the misuse of RCP 8.5 as "business as usual."</em> Issues in Science and Technology, The Honest Broker, Environmental Research Letters commentary. Argues that RCP 8.5 was always an extreme-scenario bookmark, not a baseline.</div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[28]</div>
+          <div class="ref-text"><strong>Hausfather, Z. &amp; Peters, G.P.</strong> <em>Emissions — the 'business as usual' story is misleading.</em> Nature, vol. 577, pp. 618-620, 2020. Mainstream scientific argument that RCP 8.5 is implausible as a baseline given the cost collapse of renewables; influenced AR6 scenario weighting. <span class="url">doi.org/10.1038/d41586-020-00177-3</span></div>
+        </div>
+        <div class="ref">
+          <div class="ref-num">[29]</div>
+          <div class="ref-text"><strong>Lenton, T.M., Armstrong McKay, D.I. et al.</strong> <em>Exceeding 1.5°C global warming could trigger multiple climate tipping points.</em> Science, vol. 377, eabn7950, 2022. Identified threshold ranges and cascade probabilities for major Earth system tipping points. <span class="url">doi.org/10.1126/science.abn7950</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="body" style="margin-top:50px;font-style:italic;color:var(--ink-muted);font-size:15px">A note on uncertainty: where this document gives a single figure, the underlying source typically provides a range. Where this document gives a range, the underlying source typically provides a probability distribution. Every quantitative claim in climate science has uncertainty bounds; the bounds are published transparently in the references above. Readers seeking the full distribution rather than the summary should consult the primary sources directly.</p>
+  </section>
+
+  <footer>
+    <div class="mark">finis.</div>
+    <div class="meta">The Atmospheric Reckoning &nbsp;·&nbsp; A Data-Led Diagnosis &nbsp;·&nbsp; May 2026</div>
+  </footer>
+
+</div>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.cost-bar-fill').forEach(b => {
+          const w = b.dataset.w;
+          if (w) requestAnimationFrame(() => { b.style.width = w + '%'; });
+        });
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .degree, .tipping, .geo').forEach(el => io.observe(el));
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.cost-bar-fill').forEach(b => {
+        const w = b.dataset.w;
+        if (w && b.style.width === '') {
+          const rect = b.getBoundingClientRect();
+          if (rect.top < window.innerHeight) b.style.width = w + '%';
+        }
+      });
+    }, 300);
+  });
+</script>
+</body>
+</html>

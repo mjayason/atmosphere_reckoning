@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atmospheric Operational Dashboard — Live Climate Integrations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..900,0..1;1,9..144,300..900,0..1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg:#0a0e12; --bg-deep:#06080b; --panel:#11161c; --panel-deep:#0d1217;
+  --border:#1d2530; --border-bright:#2c3848;
+  --ink:#e8eaed; --ink-dim:#9aa3ad; --ink-faint:#5d6670;
+  --signal-go:#4ade80; --signal-warn:#fbbf24; --signal-hot:#f87171; --signal-crit:#ef4444;
+  --accent:#7dd3fc; --accent-deep:#0ea5e9;
+  --carbon:#fb923c; --carbon-deep:#c2410c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;background-image:linear-gradient(rgba(125,211,252,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.03) 1px,transparent 1px);background-size:40px 40px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background:radial-gradient(ellipse at top,transparent 0%,var(--bg) 70%)}
+.wrap{position:relative;z-index:1}
+
+.masthead{padding:18px 32px;border-bottom:1px solid var(--border);background:var(--panel-deep);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.mast-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.mast-id{display:flex;align-items:center;gap:14px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--signal-go);box-shadow:0 0 12px var(--signal-go);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+@keyframes flash{0%{background:rgba(74,222,128,.2)}100%{background:transparent}}
+.mast-title{font-family:'Fraunces',serif;font-size:18px;font-weight:480;letter-spacing:-.015em;color:var(--ink)}
+.mast-title em{font-style:italic;color:var(--carbon);font-variation-settings:'WONK' 1}
+.mast-sub{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;margin-top:2px}
+.mast-clock{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.1em;color:var(--ink-dim);flex-wrap:wrap}
+.mast-clock strong{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+
+.dashboard{padding:20px 32px 60px;display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+
+.tile{background:var(--panel);border:1px solid var(--border);padding:16px 18px;position:relative;transition:border-color .3s ease}
+.tile:hover{border-color:var(--border-bright)}
+.tile.flash{animation:flash 1s ease}
+.tile-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);gap:12px}
+.tile-label-block{flex:1;min-width:0}
+.tile-label{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;line-height:1.4}
+.tile-sub{font-family:'Fraunces',serif;font-size:13.5px;color:var(--ink-dim);margin-top:4px;font-style:italic;letter-spacing:-.005em}
+.badge{font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;padding:3px 7px;border:1px solid currentColor;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.badge.live{color:var(--signal-go)}
+.badge.live::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;animation:pulse 1.5s infinite}
+.badge.fetching{color:var(--signal-warn)}
+.badge.fetching::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;animation:pulse .6s infinite}
+.badge.cached{color:var(--ink-dim)}
+.badge.cached::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.badge.fail{color:var(--signal-crit)}
+.badge.fail::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.badge.curated{color:var(--signal-warn)}
+.badge.curated::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+
+.hero-tile{grid-column:span 12;background:var(--panel-deep);border:1px solid var(--border-bright);padding:0;position:relative;overflow:hidden}
+.hero-tile::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(251,146,60,.05),transparent 60%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);position:relative}
+.hero-stat{background:var(--panel-deep);padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;min-height:140px;position:relative}
+.hero-stat .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.hero-stat .label{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;line-height:1.4}
+.hero-stat .value{font-family:'Fraunces',serif;font-weight:380;font-size:38px;letter-spacing:-.025em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-stat .value.hot{color:var(--carbon)}
+.hero-stat .value.crit{color:var(--signal-crit)}
+.hero-stat .value .unit{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-faint);margin-left:4px;font-weight:500;letter-spacing:.05em}
+.hero-stat .delta{font-size:10px;letter-spacing:.05em;margin-top:8px;color:var(--ink-dim);display:flex;align-items:center;gap:6px}
+.hero-stat .delta .arrow{font-family:'Fraunces',serif;font-style:italic;font-size:13px;line-height:0;vertical-align:-2px}
+.hero-stat .delta.up{color:var(--signal-hot)}
+.hero-stat .source{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:6px;opacity:.7}
+.hero-stat .spark{height:24px;margin-top:6px;display:block}
+
+.clock-tile{grid-column:span 7;padding:22px 24px;background:linear-gradient(135deg,var(--panel) 0%,var(--panel-deep) 100%);border:1px solid var(--carbon-deep)}
+.clock-tile::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(251,146,60,.08),transparent 70%);pointer-events:none}
+.clock-mode{display:flex;gap:6px;position:relative;z-index:2}
+.clock-mode button{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid var(--border-bright);color:var(--ink-dim);padding:4px 10px;cursor:pointer;font-weight:500;transition:all .2s ease}
+.clock-mode button.active{background:var(--carbon-deep);border-color:var(--carbon);color:#fff}
+.clock-mode button:hover{border-color:var(--carbon)}
+.clock-display{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:14px;position:relative}
+.clock-unit{background:var(--panel-deep);padding:18px 12px;text-align:center}
+.clock-unit .num{font-family:'Fraunces',serif;font-weight:340;font-size:50px;letter-spacing:-.04em;line-height:1;color:var(--carbon);font-variation-settings:'WONK' 1;font-variant-numeric:tabular-nums}
+.clock-unit .lbl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-top:8px;font-weight:600}
+.clock-foot{margin-top:14px;font-size:10.5px;color:var(--ink-dim);letter-spacing:.05em;line-height:1.5;position:relative}
+.clock-foot strong{color:var(--carbon)}
+
+.burn-tile{grid-column:span 5}
+.burn-headline{font-family:'Fraunces',serif;font-weight:380;font-size:32px;letter-spacing:-.025em;line-height:1;color:var(--ink);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.burn-headline .hot{color:var(--signal-hot)}
+.burn-headline .unit{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-faint);margin-left:4px;letter-spacing:.05em}
+.burn-sub{font-size:10.5px;color:var(--ink-dim);letter-spacing:.05em;margin-bottom:14px;line-height:1.5}
+.burn-rates{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:8px}
+.burn-rate{background:var(--panel);padding:10px 14px}
+.burn-rate .v{font-family:'Fraunces',serif;font-weight:380;font-size:20px;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.burn-rate .l{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px;font-weight:600}
+
+.weather-tile{grid-column:span 12;padding:18px 22px}
+.weather-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);margin-top:12px}
+.weather-cell{background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:130px}
+.weather-loc{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.weather-name{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.weather-stat{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.weather-stat.normal{color:var(--ink-faint)}
+.weather-stat.warm{color:var(--signal-warn)}
+.weather-stat.hot{color:var(--signal-hot)}
+.weather-stat.extreme{color:var(--signal-crit)}
+.weather-temp{font-family:'Fraunces',serif;font-weight:380;font-size:30px;letter-spacing:-.025em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.weather-temp .unit{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-faint);margin-left:2px;font-weight:500;letter-spacing:.05em}
+.weather-anomaly{font-size:10px;color:var(--ink-dim);letter-spacing:.03em}
+.weather-anomaly strong{font-family:'Fraunces',serif;font-style:italic;color:var(--signal-hot);font-weight:500;font-size:11px}
+.weather-meta{font-size:9px;color:var(--ink-faint);letter-spacing:.08em;margin-top:auto;display:flex;justify-content:space-between}
+
+.trajectory-tile{grid-column:span 8;padding:20px 22px}
+.traj-svg{width:100%;height:auto;display:block;margin-top:10px}
+.traj-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:9.5px;color:var(--ink-dim);letter-spacing:.05em}
+.traj-legend span{display:flex;align-items:center;gap:6px}
+.traj-legend span::before{content:'';width:16px;height:2px;background:var(--accent)}
+.traj-legend .l-now::before{background:var(--ink);height:2.5px}
+.traj-legend .l-15::before{background:var(--signal-go)}
+.traj-legend .l-pledge::before{background:var(--signal-warn)}
+.traj-legend .l-current::before{background:var(--carbon)}
+.traj-legend .l-bau::before{background:var(--signal-crit)}
+
+.temp-tile{grid-column:span 4;padding:20px 22px}
+.temp-current{font-family:'Fraunces',serif;font-weight:380;font-size:44px;letter-spacing:-.03em;line-height:1;color:var(--signal-hot);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.temp-current .unit{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ink-faint);margin-left:4px;font-weight:500;letter-spacing:.05em}
+.temp-context{font-size:10.5px;color:var(--ink-dim);letter-spacing:.03em;line-height:1.55;margin-bottom:12px}
+.temp-strip{height:30px;display:flex;border:1px solid var(--border);margin-top:12px;position:relative}
+.temp-strip .seg{flex:1;height:100%;position:relative}
+.temp-strip-labels{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);margin-top:6px;font-weight:600}
+.temp-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);box-shadow:0 0 8px var(--ink);transition:left 1s cubic-bezier(.16,1,.3,1)}
+.temp-marker::before{content:'NOW';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8.5px;letter-spacing:.15em;color:var(--ink);font-weight:700}
+
+.tipping-tile{grid-column:span 12;padding:18px 22px}
+.tipping-board{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:12px}
+.tipping-cell{background:var(--panel);padding:13px 15px;border-left:3px solid var(--border-bright);position:relative;transition:all .3s ease}
+.tipping-cell:hover{background:var(--panel-deep)}
+.tipping-cell.crossing{border-left-color:var(--signal-crit)}
+.tipping-cell.near{border-left-color:var(--signal-hot)}
+.tipping-cell.approaching{border-left-color:var(--signal-warn)}
+.tipping-cell.distant{border-left-color:var(--accent)}
+.tipping-status{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tipping-status .dot{width:6px;height:6px;border-radius:50%}
+.tipping-cell.crossing .tipping-status .dot{background:var(--signal-crit);box-shadow:0 0 8px var(--signal-crit);animation:pulse 1.5s infinite}
+.tipping-cell.near .tipping-status .dot{background:var(--signal-hot);box-shadow:0 0 6px var(--signal-hot)}
+.tipping-cell.approaching .tipping-status .dot{background:var(--signal-warn)}
+.tipping-cell.distant .tipping-status .dot{background:var(--accent)}
+.tipping-status .stat{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.tipping-cell.crossing .tipping-status .stat{color:var(--signal-crit)}
+.tipping-cell.near .tipping-status .stat{color:var(--signal-hot)}
+.tipping-cell.approaching .tipping-status .stat{color:var(--signal-warn)}
+.tipping-cell.distant .tipping-status .stat{color:var(--accent)}
+.tipping-name{font-family:'Fraunces',serif;font-size:14.5px;font-weight:480;color:var(--ink);letter-spacing:-.01em;margin-bottom:5px;line-height:1.2}
+.tipping-meta{font-size:9.5px;letter-spacing:.05em;color:var(--ink-dim);line-height:1.4}
+.tipping-meta strong{color:var(--ink)}
+
+.cryo-tile{grid-column:span 6;padding:18px 22px}
+.cryo-row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);align-items:baseline}
+.cryo-row:last-child{border-bottom:none}
+.cryo-row:first-of-type{padding-top:6px}
+.cryo-label{font-size:10.5px;color:var(--ink-dim);letter-spacing:.03em;line-height:1.4}
+.cryo-label strong{display:block;color:var(--ink);font-size:11.5px;font-weight:500;margin-bottom:2px}
+.cryo-value{font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:var(--signal-hot);font-weight:480;letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums}
+.cryo-value .u{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;color:var(--ink-faint);margin-left:3px;font-weight:500;letter-spacing:.05em}
+
+.age-tile{grid-column:span 6;padding:18px 22px}
+.age-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--border);align-items:center}
+.age-row:last-child{border-bottom:none}
+.age-row:first-of-type{padding-top:4px}
+.age-source{font-size:11px;color:var(--ink);font-weight:500;letter-spacing:.02em}
+.age-source span{display:block;font-size:9.5px;color:var(--ink-faint);letter-spacing:.05em;margin-top:1px;font-weight:400}
+.age-time{font-family:'Fraunces',serif;font-style:italic;font-size:13px;color:var(--ink-dim);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+.age-badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid currentColor;white-space:nowrap;text-align:center}
+.age-badge.live{color:var(--signal-go)}
+.age-badge.fetching{color:var(--signal-warn)}
+.age-badge.cached{color:var(--ink-dim)}
+.age-badge.fail{color:var(--signal-crit)}
+.age-badge.curated{color:var(--signal-warn)}
+
+.status-bar{grid-column:span 12;background:var(--panel-deep);border:1px solid var(--border);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:10.5px;letter-spacing:.05em;color:var(--ink-dim)}
+.status-bar .group{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.status-bar strong{color:var(--ink);font-weight:500}
+.status-bar button{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;background:transparent;border:1px solid var(--border-bright);color:var(--ink-dim);padding:5px 12px;cursor:pointer;font-weight:500;transition:all .2s ease}
+.status-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.status-bar .auto{display:flex;align-items:center;gap:5px}
+.status-bar .auto .ad{width:5px;height:5px;border-radius:50%;background:var(--signal-go);animation:pulse 2s infinite}
+
+@media (max-width:1100px){
+  .clock-tile,.burn-tile,.trajectory-tile,.temp-tile,.cryo-tile,.age-tile{grid-column:span 12}
+  .hero-grid{grid-template-columns:repeat(2,1fr)}
+  .tipping-board{grid-template-columns:repeat(2,1fr)}
+  .weather-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:680px){
+  .dashboard{padding:14px;gap:10px}
+  .masthead{padding:12px 14px}
+  .hero-grid{grid-template-columns:1fr}
+  .tipping-board{grid-template-columns:1fr}
+  .weather-grid{grid-template-columns:repeat(2,1fr)}
+  .clock-display{grid-template-columns:repeat(2,1fr)}
+  .clock-unit .num{font-size:40px}
+}
+
+.value-flash{animation:vflash 1s ease}
+@keyframes vflash{0%{color:var(--signal-go)}100%{}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="mast-id">
+        <div class="live-dot"></div>
+        <div>
+          <div class="mast-title">Atmospheric <em>Operational Dashboard</em></div>
+          <div class="mast-sub">Live Integrations · Open-Meteo · NOAA · Scripps · GitHub Mirrors</div>
+        </div>
+      </div>
+      <div class="mast-clock">
+        <span>UTC · <strong id="utc-clock">--:--:--</strong></span>
+        <span>Local · <strong id="local-clock">--:--:--</strong></span>
+        <span>DoY · <strong id="doy">---</strong></span>
+        <span>Uptime · <strong id="uptime">0:00</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <section class="hero-tile">
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <div class="top">
+            <div class="label">CO₂ · Mauna Loa</div>
+            <span class="badge fetching" id="badge-co2">Fetching</span>
+          </div>
+          <div class="value hot"><span id="co2-val">--.-</span><span class="unit">ppm</span></div>
+          <svg class="spark" id="co2-spark" viewBox="0 0 200 24" preserveAspectRatio="none"></svg>
+          <div class="source"><span id="co2-asof">Connecting to NOAA / Scripps</span></div>
+        </div>
+        <div class="hero-stat">
+          <div class="top">
+            <div class="label">Global Temp Anomaly</div>
+            <span class="badge cached">Cached</span>
+          </div>
+          <div class="value crit"><span id="temp-val">+1.49</span><span class="unit">°C</span></div>
+          <div class="delta up"><span class="arrow">▲</span> 2023-25 average above 1.5°C</div>
+          <div class="source">Copernicus C3S · 2026 YTD (manual)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="top">
+            <div class="label">1.5°C Budget Remaining</div>
+            <span class="badge live">Computed</span>
+          </div>
+          <div class="value hot"><span id="budget-val">175</span><span class="unit">GtCO₂</span></div>
+          <div class="delta up"><span class="arrow">▼</span> burning ~37.4 GtCO₂/yr</div>
+          <div class="source">IPCC AR6 · live-decremented</div>
+        </div>
+        <div class="hero-stat">
+          <div class="top">
+            <div class="label">Years to Exhaustion</div>
+            <span class="badge live">Real-time</span>
+          </div>
+          <div class="value crit"><span id="clock-years">4.68</span><span class="unit">yr</span></div>
+          <div class="delta up">At current emission rate</div>
+          <div class="source">Computed every second</div>
+        </div>
+        <div class="hero-stat">
+          <div class="top">
+            <div class="label">Annual Emissions</div>
+            <span class="badge cached">Annual</span>
+          </div>
+          <div class="value hot"><span id="emis-val">37.4</span><span class="unit">Gt</span></div>
+          <div class="delta up"><span class="arrow">▲</span> +0.6% vs 2023 · record</div>
+          <div class="source">Global Carbon Budget 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile weather-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Climate Sentinel Stations · Live</div>
+          <div class="tile-sub">Current air temperature at six climate-critical locations, vs. May normal</div>
+        </div>
+        <span class="badge fetching" id="badge-weather">Fetching</span>
+      </div>
+      <div class="weather-grid" id="weather-grid"></div>
+    </section>
+
+    <section class="clock-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Carbon Clock · Budget Burn Countdown</div>
+          <div class="tile-sub">Time until carbon budget exhaustion at current emission rate</div>
+        </div>
+        <div class="clock-mode">
+          <button class="active" data-target="1.5">1.5°C</button>
+          <button data-target="1.7">1.7°C</button>
+          <button data-target="2.0">2°C</button>
+        </div>
+      </div>
+      <div class="clock-display">
+        <div class="clock-unit"><div class="num" id="cd-years">4</div><div class="lbl">Years</div></div>
+        <div class="clock-unit"><div class="num" id="cd-months">8</div><div class="lbl">Months</div></div>
+        <div class="clock-unit"><div class="num" id="cd-days">04</div><div class="lbl">Days</div></div>
+        <div class="clock-unit"><div class="num" id="cd-seconds">00:00:00</div><div class="lbl">H · M · S</div></div>
+      </div>
+      <div class="clock-foot">
+        Current emission rate: <strong id="rate-display">~37.4 GtCO₂/yr</strong> · Budget for <span id="target-label">1.5°C</span>: <strong id="budget-display">~175 GtCO₂</strong> · <span id="rate-per-sec">~1,186 tCO₂/sec</span> emitted while you read this.
+      </div>
+    </section>
+
+    <section class="tile burn-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Global CO₂ Burn · Since Page Load</div>
+          <div class="tile-sub">Live emission counter while this page is open</div>
+        </div>
+        <span class="badge live">Live</span>
+      </div>
+      <div class="burn-headline"><span class="hot" id="since-load">0</span><span class="unit">tonnes CO₂</span></div>
+      <div class="burn-sub">Globally, since you opened this tab. Rate: 37.4 Gt/yr.</div>
+      <div class="burn-rates">
+        <div class="burn-rate"><div class="v" id="per-sec">1,186</div><div class="l">tCO₂ / sec</div></div>
+        <div class="burn-rate"><div class="v">71,156</div><div class="l">tCO₂ / min</div></div>
+        <div class="burn-rate"><div class="v">4.27M</div><div class="l">tCO₂ / hour</div></div>
+        <div class="burn-rate"><div class="v">102M</div><div class="l">tCO₂ / day</div></div>
+      </div>
+    </section>
+
+    <section class="tile trajectory-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Temperature Trajectory · Observed vs Scenarios</div>
+          <div class="tile-sub">Where the world is, where each policy world said it should be</div>
+        </div>
+        <span class="badge curated">IPCC AR6 + CAT</span>
+      </div>
+      <svg class="traj-svg" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="histgrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f87171" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#f87171" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#1d2530" stroke-width="0.5">
+          <line x1="60" y1="30" x2="880" y2="30"/>
+          <line x1="60" y1="80" x2="880" y2="80"/>
+          <line x1="60" y1="130" x2="880" y2="130"/>
+          <line x1="60" y1="180" x2="880" y2="180"/>
+          <line x1="60" y1="230" x2="880" y2="230"/>
+        </g>
+        <g font-family="JetBrains Mono" font-size="10" fill="#5d6670" letter-spacing="1">
+          <text x="50" y="34" text-anchor="end">4°C</text>
+          <text x="50" y="84" text-anchor="end">3°C</text>
+          <text x="50" y="134" text-anchor="end">2°C</text>
+          <text x="50" y="184" text-anchor="end">1°C</text>
+          <text x="50" y="234" text-anchor="end">0°C</text>
+        </g>
+        <line x1="60" y1="155" x2="880" y2="155" stroke="#4ade80" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <text x="65" y="151" font-family="JetBrains Mono" font-size="9" fill="#4ade80" letter-spacing="1" font-weight="600">1.5°C PARIS</text>
+        <line x1="60" y1="130" x2="880" y2="130" stroke="#fbbf24" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.7"/>
+        <text x="65" y="126" font-family="JetBrains Mono" font-size="9" fill="#fbbf24" letter-spacing="1">2.0°C WELL BELOW</text>
+        <path d="M 60 225 L 140 222 L 220 216 L 300 210 L 380 200 L 460 187 L 540 170 L 620 152 L 700 157" fill="url(#histgrad)" stroke="none"/>
+        <path d="M 60 225 L 140 222 L 220 216 L 300 210 L 380 200 L 460 187 L 540 170 L 620 152 L 700 157" fill="none" stroke="#e8eaed" stroke-width="2.5"/>
+        <line x1="700" y1="20" x2="700" y2="250" stroke="#f87171" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <text x="700" y="14" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#f87171" letter-spacing="1" font-weight="700">NOW</text>
+        <circle cx="700" cy="157" r="5" fill="#f87171" stroke="#0a0e12" stroke-width="2"/>
+        <text x="690" y="167" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#f87171" font-weight="500">+1.49°C</text>
+        <path d="M 700 157 L 760 158 L 820 159 L 880 155" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="880" y="150" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="10" fill="#4ade80" font-weight="500">1.5°C compat</text>
+        <path d="M 700 157 L 760 148 L 820 130 L 880 112" fill="none" stroke="#fbbf24" stroke-width="2"/>
+        <text x="880" y="106" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="10" fill="#fbbf24" font-weight="500">pledges ~2.4°C</text>
+        <path d="M 700 157 L 760 138 L 820 112 L 880 85" fill="none" stroke="#fb923c" stroke-width="2"/>
+        <text x="880" y="79" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="10" fill="#fb923c" font-weight="500">current policy ~2.8°C</text>
+        <path d="M 700 157 L 760 122 L 820 78 L 880 30" fill="none" stroke="#ef4444" stroke-width="2"/>
+        <text x="880" y="25" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="10" fill="#ef4444" font-weight="500">no policy ~4°C</text>
+        <g font-family="JetBrains Mono" font-size="10" fill="#5d6670" letter-spacing="1">
+          <text x="60" y="252">1950</text>
+          <text x="220" y="252">1975</text>
+          <text x="380" y="252">2000</text>
+          <text x="540" y="252">2020</text>
+          <text x="700" y="252">2026</text>
+          <text x="880" y="252" text-anchor="end">2100</text>
+        </g>
+      </svg>
+      <div class="traj-legend">
+        <span class="l-now">Observed</span>
+        <span class="l-15">1.5°C compat</span>
+        <span class="l-pledge">Pledges</span>
+        <span class="l-current">Current policy</span>
+        <span class="l-bau">No policy</span>
+      </div>
+    </section>
+
+    <section class="tile temp-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Surface Temp · vs 1850-1900</div>
+        </div>
+        <span class="badge cached">2026 YTD</span>
+      </div>
+      <div class="temp-current"><span id="temp-anomaly">+1.49</span><span class="unit">°C</span></div>
+      <div class="temp-context">2025 anomaly · 3-year average 2023-2025 exceeded 1.5°C threshold for first time in instrumental record.</div>
+      <div class="temp-strip">
+        <div class="seg" style="background:linear-gradient(90deg,#0c2f44,#246b5e)"></div>
+        <div class="seg" style="background:linear-gradient(90deg,#246b5e,#4ade80)"></div>
+        <div class="seg" style="background:linear-gradient(90deg,#4ade80,#fbbf24)"></div>
+        <div class="seg" style="background:linear-gradient(90deg,#fbbf24,#fb923c)"></div>
+        <div class="seg" style="background:linear-gradient(90deg,#fb923c,#ef4444)"></div>
+        <div class="temp-marker" id="temp-marker" style="left:37%"></div>
+      </div>
+      <div class="temp-strip-labels">
+        <span>0°C</span><span>1.0°</span><span>1.5°</span><span>2.0°</span><span>3.0°</span><span>4°+</span>
+      </div>
+    </section>
+
+    <section class="tile tipping-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Tipping Points · System Status</div>
+          <div class="tile-sub">Earth system thresholds with current proximity</div>
+        </div>
+        <span class="badge curated">Lenton et al. 2022 + AR6</span>
+      </div>
+      <div class="tipping-board">
+        <div class="tipping-cell crossing"><div class="tipping-status"><div class="dot"></div><span class="stat">CROSSING NOW</span></div><div class="tipping-name">Coral Reefs</div><div class="tipping-meta">Threshold <strong>~1.2-1.5°C</strong> · 70-90% loss · Annual mass bleaching</div></div>
+        <div class="tipping-cell crossing"><div class="tipping-status"><div class="dot"></div><span class="stat">POSSIBLY PAST</span></div><div class="tipping-name">West Antarctic Ice</div><div class="tipping-meta">Threshold <strong>~1-2°C</strong> · Thwaites/Pine Island · ~3.3m SLR commit</div></div>
+        <div class="tipping-cell near"><div class="tipping-status"><div class="dot"></div><span class="stat">APPROACHING</span></div><div class="tipping-name">Greenland Ice</div><div class="tipping-meta">Threshold <strong>~1.5-3°C</strong> · -270 Gt/yr · ~7m SLR commit</div></div>
+        <div class="tipping-cell near"><div class="tipping-status"><div class="dot"></div><span class="stat">WEAKENING</span></div><div class="tipping-name">AMOC Circulation</div><div class="tipping-meta">~15% weakening since 1950 · Would cool NW Europe 5-10°C</div></div>
+        <div class="tipping-cell approaching"><div class="tipping-status"><div class="dot"></div><span class="stat">APPROACHING</span></div><div class="tipping-name">Amazon Forest</div><div class="tipping-meta">Threshold <strong>~3-4°C + deforest</strong> · 17% deforested (limit ~20-25%)</div></div>
+        <div class="tipping-cell approaching"><div class="tipping-status"><div class="dot"></div><span class="stat">GRADUAL</span></div><div class="tipping-name">Permafrost Carbon</div><div class="tipping-meta">Threshold <strong>~2-4°C</strong> · 1,500 GtC stored · Methane fraction</div></div>
+        <div class="tipping-cell distant"><div class="tipping-status"><div class="dot"></div><span class="stat">PATCHES</span></div><div class="tipping-name">Boreal Forest</div><div class="tipping-meta">Threshold <strong>~3-5°C</strong> · Fire/drought/pests in patches</div></div>
+        <div class="tipping-cell distant"><div class="tipping-status"><div class="dot"></div><span class="stat">STABLE</span></div><div class="tipping-name">East Antarctic Ice</div><div class="tipping-meta">Threshold <strong>~4-6°C</strong> · ~52m SLR · Robust at present warming</div></div>
+      </div>
+    </section>
+
+    <section class="tile cryo-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Cryosphere · Ocean</div>
+          <div class="tile-sub">Key indicators · NSIDC, Argo, WGMS</div>
+        </div>
+        <span class="badge curated">Recent best</span>
+      </div>
+      <div class="cryo-row"><div class="cryo-label"><strong>Arctic sea ice</strong>September minimum extent</div><div class="cryo-value">4.28<span class="u">M km²</span></div></div>
+      <div class="cryo-row"><div class="cryo-label"><strong>Greenland ice loss</strong>Annual mass balance</div><div class="cryo-value">-270<span class="u">Gt/yr</span></div></div>
+      <div class="cryo-row"><div class="cryo-label"><strong>Glacier balance</strong>WGMS reference network</div><div class="cryo-value">100%<span class="u">losing</span></div></div>
+      <div class="cryo-row"><div class="cryo-label"><strong>Ocean heat content</strong>Annual absorption</div><div class="cryo-value">~14<span class="u">ZJ/yr</span></div></div>
+      <div class="cryo-row"><div class="cryo-label"><strong>Sea level rise</strong>Current rate · accelerating</div><div class="cryo-value">+3.4<span class="u">mm/yr</span></div></div>
+      <div class="cryo-row"><div class="cryo-label"><strong>Ocean acidification</strong>pH decline since preindustrial</div><div class="cryo-value">-0.1<span class="u">pH</span></div></div>
+    </section>
+
+    <section class="tile age-tile">
+      <div class="tile-hdr">
+        <div class="tile-label-block">
+          <div class="tile-label">Data Source Audit · Live Status</div>
+          <div class="tile-sub">Every integration with last-update and connection state</div>
+        </div>
+      </div>
+      <div class="age-row"><div class="age-source">CO₂ · Mauna Loa<span>GitHub mirror / Scripps via CORS proxy</span></div><div class="age-time" id="age-co2">connecting…</div><div class="age-badge fetching" id="age-co2-badge">Fetching</div></div>
+      <div class="age-row"><div class="age-source">Regional weather · 6 stations<span>Open-Meteo API (ECMWF)</span></div><div class="age-time" id="age-weather">connecting…</div><div class="age-badge fetching" id="age-weather-badge">Fetching</div></div>
+      <div class="age-row"><div class="age-source">Carbon clock + burn counter<span>Real-time JS arithmetic</span></div><div class="age-time">live</div><div class="age-badge live">Live</div></div>
+      <div class="age-row"><div class="age-source">Global temp anomaly<span>Copernicus C3S (no public API)</span></div><div class="age-time">May 2026</div><div class="age-badge cached">Manual</div></div>
+      <div class="age-row"><div class="age-source">Tipping points<span>Peer-reviewed (Lenton+2022)</span></div><div class="age-time">2022-2025</div><div class="age-badge curated">Research</div></div>
+      <div class="age-row"><div class="age-source">Cryosphere indicators<span>NSIDC/Argo/WGMS (varies)</span></div><div class="age-time">2024-2025</div><div class="age-badge curated">Manual</div></div>
+      <div class="age-row"><div class="age-source">Carbon budgets<span>IPCC AR6 (2021, scaled to 2026)</span></div><div class="age-time">live-drain</div><div class="age-badge live">Computed</div></div>
+    </section>
+
+    <section class="status-bar">
+      <div class="group">
+        <span class="auto"><span class="ad"></span> Auto-refresh: <strong>6 hours</strong></span>
+        <span>Loaded: <strong id="load-time">--:--:--</strong></span>
+        <span>Last refresh: <strong id="last-refresh">—</strong></span>
+        <span id="success-count"><strong>0/2</strong> live sources connected</span>
+      </div>
+      <div class="group">
+        <button onclick="refreshAll()">Refresh Now</button>
+        <button onclick="window.print()">Print</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const CONFIG = {
+  baseline: {
+    co2_ppm: 430.4, co2_growth: 2.4, temp_anomaly: 1.49,
+    annual_emissions_GtCO2: 37.4,
+    remaining_15C_budget_GtCO2: 175,
+    remaining_17C_budget_GtCO2: 350,
+    remaining_2C_budget_GtCO2: 850,
+    budgetAnchorDate: '2026-05-01T00:00:00Z',
+  },
+  fetchIntervalMs: 1000 * 60 * 60 * 6,
+  corsProxies: ['https://api.allorigins.win/raw?url=', 'https://corsproxy.io/?'],
+  sentinelStations: [
+    { name: 'Delhi · IN',     lat: 28.61, lon: 77.21,   mayNormal: 33.1 },
+    { name: 'Phoenix · US',   lat: 33.45, lon: -112.07, mayNormal: 26.0 },
+    { name: 'Madrid · ES',    lat: 40.42, lon: -3.70,   mayNormal: 17.5 },
+    { name: 'Cairo · EG',     lat: 30.04, lon: 31.24,   mayNormal: 25.5 },
+    { name: 'Manila · PH',    lat: 14.60, lon: 120.98,  mayNormal: 29.0 },
+    { name: 'Reykjavik · IS', lat: 64.13, lon: -21.94,  mayNormal: 7.0 },
+  ],
+};
+
+let state = {
+  ...CONFIG.baseline, target: '1.5',
+  pageLoadTime: Date.now(),
+  co2_history: [], successCount: 0, totalLive: 2,
+};
+
+function updateClocks() {
+  const now = new Date();
+  document.getElementById('utc-clock').textContent = now.toUTCString().slice(17,25);
+  document.getElementById('local-clock').textContent = now.toTimeString().slice(0,8);
+  const start = new Date(now.getFullYear(), 0, 0);
+  document.getElementById('doy').textContent = String(Math.floor((now - start) / 86400000)).padStart(3,'0');
+  const upS = Math.floor((Date.now() - state.pageLoadTime) / 1000);
+  const h = Math.floor(upS / 3600), m = Math.floor((upS % 3600) / 60), s = upS % 60;
+  document.getElementById('uptime').textContent = h > 0 ? `${h}h ${m}m` : `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function getBudget(t) {
+  return ({ '1.5': state.remaining_15C_budget_GtCO2, '1.7': state.remaining_17C_budget_GtCO2, '2.0': state.remaining_2C_budget_GtCO2 })[t];
+}
+
+function updateCarbonClock() {
+  const baselineDate = new Date(CONFIG.baseline.budgetAnchorDate);
+  const elapsedSec = Math.max(0, (new Date() - baselineDate) / 1000);
+  const total_t = getBudget(state.target) * 1e9;
+  const ratePerSec_t = (state.annual_emissions_GtCO2 * 1e9) / (365.25 * 86400);
+  const remaining_t = total_t - elapsedSec * ratePerSec_t;
+  const secondsLeft = remaining_t / ratePerSec_t;
+  
+  if (secondsLeft <= 0) {
+    ['cd-years','cd-months','cd-days'].forEach(id => document.getElementById(id).textContent = '0');
+    document.getElementById('cd-seconds').textContent = 'EXHAUSTED';
+    return;
+  }
+  
+  const years = Math.floor(secondsLeft / (365.25 * 86400));
+  let r = secondsLeft - years * 365.25 * 86400;
+  const months = Math.floor(r / (30.44 * 86400));
+  r -= months * 30.44 * 86400;
+  const days = Math.floor(r / 86400);
+  r -= days * 86400;
+  const hours = Math.floor(r / 3600);
+  r -= hours * 3600;
+  const mins = Math.floor(r / 60);
+  const secs = Math.floor(r - mins * 60);
+  
+  document.getElementById('cd-years').textContent = years;
+  document.getElementById('cd-months').textContent = months;
+  document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-seconds').textContent = 
+    String(hours).padStart(2,'0') + ':' + String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+  
+  document.getElementById('clock-years').textContent = (secondsLeft / (365.25 * 86400)).toFixed(2);
+  document.getElementById('rate-display').textContent = `~${state.annual_emissions_GtCO2} GtCO₂/yr`;
+  document.getElementById('budget-display').textContent = `~${(remaining_t/1e9).toFixed(0)} GtCO₂`;
+  document.getElementById('target-label').textContent = state.target + '°C';
+  document.getElementById('rate-per-sec').textContent = `~${Math.round(ratePerSec_t).toLocaleString()} tCO₂/sec`;
+  document.getElementById('budget-val').textContent = (remaining_t/1e9).toFixed(0);
+}
+
+function updateBurnSinceLoad() {
+  const elapsedSec = (Date.now() - state.pageLoadTime) / 1000;
+  const ratePerSec_t = (state.annual_emissions_GtCO2 * 1e9) / (365.25 * 86400);
+  document.getElementById('since-load').textContent = Math.round(elapsedSec * ratePerSec_t).toLocaleString();
+  document.getElementById('per-sec').textContent = Math.round(ratePerSec_t).toLocaleString();
+}
+
+function updateTempMarker() {
+  document.getElementById('temp-marker').style.left = Math.min(95, (state.temp_anomaly / 4) * 100) + '%';
+  document.getElementById('temp-anomaly').textContent = '+' + state.temp_anomaly.toFixed(2);
+  document.getElementById('temp-val').textContent = '+' + state.temp_anomaly.toFixed(2);
+}
+
+// CO2 fetch with cascading fallback
+async function fetchCO2() {
+  setBadge('badge-co2', 'fetching', 'Fetching');
+  setBadge('age-co2-badge', 'fetching', 'Fetching');
+  
+  const sources = [
+    { name: 'GitHub · datasets/co2-ppm', url: 'https://raw.githubusercontent.com/datasets/co2-ppm/main/data/co2-mm-mlo.csv', type: 'csv-monthly' },
+    { name: 'GitHub · datasets/co2-ppm-daily', url: 'https://raw.githubusercontent.com/datasets/co2-ppm-daily/main/data/co2-ppm-daily.csv', type: 'csv-daily' },
+    { name: 'CORS proxy · NOAA monthly', url: CONFIG.corsProxies[0] + encodeURIComponent('https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt'), type: 'noaa-text' },
+    { name: 'CORS proxy · Scripps daily', url: CONFIG.corsProxies[1] + encodeURIComponent('https://scrippsco2.ucsd.edu/assets/data/atmospheric/stations/in_situ_co2/daily/daily_in_situ_co2_mlo.csv'), type: 'scripps-daily' },
+  ];
+  
+  for (const src of sources) {
+    try {
+      console.log('[CO₂] Trying:', src.name);
+      const resp = await fetch(src.url, { mode: 'cors', cache: 'no-store' });
+      if (!resp.ok) continue;
+      const txt = await resp.text();
+      const parsed = parseCO2(txt, src.type);
+      if (parsed && parsed.value > 380 && parsed.value < 500) {
+        applyCO2(parsed, src.name);
+        return true;
+      }
+    } catch (e) {
+      console.log('[CO₂] Failed:', src.name, e.message || e);
+    }
+  }
+  applyCO2Fallback();
+  return false;
+}
+
+function parseCO2(txt, type) {
+  if (type === 'csv-monthly') {
+    const lines = txt.split('\n').filter(l => l && !l.startsWith('Date') && !l.startsWith('"'));
+    const recent = [];
+    for (const line of lines) {
+      const parts = line.split(',').map(s => s.trim().replace(/"/g, ''));
+      if (parts.length >= 3) {
+        const dateStr = parts[0]; // YYYY-MM-DD
+        const val = parseFloat(parts[1] || parts[2]);
+        const year = parseInt(dateStr.slice(0,4));
+        if (year >= 2020 && !isNaN(val) && val > 380 && val < 500) {
+          recent.push({ date: dateStr, value: val });
+        }
+      }
+    }
+    if (recent.length === 0) return null;
+    recent.sort((a, b) => b.date.localeCompare(a.date));
+    state.co2_history = recent.slice(0, 24).reverse().map(r => r.value);
+    return { value: recent[0].value, date: recent[0].date.slice(0, 7) };
+  }
+  if (type === 'csv-daily') {
+    const lines = txt.split('\n').filter(l => l && !l.startsWith('Date') && !l.startsWith('"'));
+    const recent = [];
+    for (const line of lines) {
+      const parts = line.split(',').map(s => s.trim().replace(/"/g, ''));
+      if (parts.length >= 2) {
+        const val = parseFloat(parts[1]);
+        const year = parseInt(parts[0].slice(0,4));
+        if (year >= 2024 && !isNaN(val) && val > 380 && val < 500) {
+          recent.push({ date: parts[0], value: val });
+        }
+      }
+    }
+    if (recent.length === 0) return null;
+    recent.sort((a, b) => b.date.localeCompare(a.date));
+    state.co2_history = recent.slice(0, 60).reverse().map(r => r.value);
+    return { value: recent[0].value, date: recent[0].date };
+  }
+  if (type === 'noaa-text') {
+    const lines = txt.split('\n').filter(l => l && !l.startsWith('#'));
+    const recent = [];
+    for (const line of lines) {
+      const parts = line.trim().split(/\s+/);
+      if (parts.length >= 4) {
+        const y = parseFloat(parts[0]), m = parseFloat(parts[1]), v = parseFloat(parts[3]);
+        if (y >= 2020 && !isNaN(v) && v > 380 && v < 500) recent.push({ y, m, v });
+      }
+    }
+    if (recent.length === 0) return null;
+    recent.sort((a, b) => (b.y * 12 + b.m) - (a.y * 12 + a.m));
+    state.co2_history = recent.slice(0, 24).reverse().map(r => r.v);
+    return { value: recent[0].v, date: `${recent[0].y}-${String(recent[0].m).padStart(2,'0')}` };
+  }
+  if (type === 'scripps-daily') {
+    const lines = txt.split('\n').filter(l => l && !l.startsWith('"') && !l.startsWith('-') && !l.startsWith('Yr'));
+    const recent = [];
+    for (const line of lines) {
+      const parts = line.split(',').map(s => s.trim());
+      if (parts.length >= 5) {
+        const val = parseFloat(parts[4]);
+        const year = parseInt(parts[0]);
+        if (year >= 2024 && !isNaN(val) && val > 380 && val < 500) {
+          recent.push({ date: `${parts[0]}-${String(parts[1]).padStart(2,'0')}-${String(parts[2]).padStart(2,'0')}`, value: val });
+        }
+      }
+    }
+    if (recent.length === 0) return null;
+    recent.sort((a, b) => b.date.localeCompare(a.date));
+    state.co2_history = recent.slice(0, 60).reverse().map(r => r.value);
+    return { value: recent[0].value, date: recent[0].date };
+  }
+  return null;
+}
+
+function applyCO2(parsed, sourceName) {
+  state.co2_ppm = parsed.value;
+  const el = document.getElementById('co2-val');
+  el.textContent = parsed.value.toFixed(1);
+  el.classList.add('value-flash');
+  setTimeout(() => el.classList.remove('value-flash'), 1000);
+  document.getElementById('co2-asof').textContent = `${sourceName} · ${parsed.date}`;
+  document.getElementById('age-co2').textContent = parsed.date;
+  setBadge('badge-co2', 'live', 'Live');
+  setBadge('age-co2-badge', 'live', 'Live');
+  drawSparkline();
+  state.successCount = Math.min(state.totalLive, state.successCount + 1);
+  updateSuccessCount();
+}
+
+function applyCO2Fallback() {
+  document.getElementById('co2-val').textContent = CONFIG.baseline.co2_ppm.toFixed(1);
+  document.getElementById('co2-asof').textContent = 'Baseline · May 2026 (sources unreachable)';
+  document.getElementById('age-co2').textContent = 'baseline';
+  setBadge('badge-co2', 'cached', 'Cached');
+  setBadge('age-co2-badge', 'cached', 'Cached');
+  drawSparkline(true);
+  updateSuccessCount();
+}
+
+function drawSparkline(usingFallback = false) {
+  const svg = document.getElementById('co2-spark');
+  if (!svg) return;
+  let series = state.co2_history;
+  if (!series || series.length < 4) {
+    series = [];
+    for (let i = 0; i < 24; i++) {
+      series.push(425 + (i / 24) * 5.5 + Math.sin((i / 12) * Math.PI * 2) * 2.5);
+    }
+  }
+  const w = 200, h = 24, min = Math.min(...series), max = Math.max(...series), range = Math.max(1, max - min);
+  const pts = series.map((v, i) => [(i / (series.length - 1)) * w, h - ((v - min) / range) * (h - 4) - 2]);
+  const path = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const color = usingFallback ? '#5d6670' : '#fb923c';
+  const last = pts[pts.length-1];
+  svg.innerHTML = `<path d="${path}" fill="none" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="${usingFallback ? 0.5 : 0.9}"/><circle cx="${last[0]}" cy="${last[1]}" r="1.8" fill="${color}"/>`;
+}
+
+// Weather fetch — Open-Meteo, fully CORS-enabled
+async function fetchWeatherAll() {
+  setBadge('badge-weather', 'fetching', 'Fetching');
+  setBadge('age-weather-badge', 'fetching', 'Fetching');
+  
+  const grid = document.getElementById('weather-grid');
+  grid.innerHTML = '';
+  CONFIG.sentinelStations.forEach((s, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'weather-cell';
+    cell.id = `wcell-${i}`;
+    cell.innerHTML = `
+      <div class="weather-loc"><div class="weather-name">${s.name}</div><div class="weather-stat normal">Loading</div></div>
+      <div class="weather-temp">--<span class="unit">°C</span></div>
+      <div class="weather-anomaly">vs May normal: <strong>--</strong></div>
+      <div class="weather-meta"><span>—</span><span>${s.lat.toFixed(1)}, ${s.lon.toFixed(1)}</span></div>`;
+    grid.appendChild(cell);
+  });
+  
+  const results = await Promise.allSettled(CONFIG.sentinelStations.map((s, i) => fetchWeatherOne(s, i)));
+  const successes = results.filter(r => r.status === 'fulfilled' && r.value === true).length;
+  if (successes > 0) {
+    setBadge('badge-weather', 'live', `Live · ${successes}/${CONFIG.sentinelStations.length}`);
+    setBadge('age-weather-badge', 'live', 'Live');
+    document.getElementById('age-weather').textContent = new Date().toUTCString().slice(17,22);
+    if (successes === CONFIG.sentinelStations.length) {
+      state.successCount = Math.min(state.totalLive, state.successCount + 1);
+    }
+  } else {
+    setBadge('badge-weather', 'fail', 'Unreachable');
+    setBadge('age-weather-badge', 'fail', 'Offline');
+    document.getElementById('age-weather').textContent = 'failed';
+  }
+  updateSuccessCount();
+}
+
+async function fetchWeatherOne(s, idx) {
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}&current=temperature_2m&timezone=UTC`;
+    const resp = await fetch(url, { mode: 'cors', cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    const temp = data.current?.temperature_2m;
+    const time = data.current?.time;
+    if (temp === undefined || temp === null) throw new Error('no value');
+    
+    const anomaly = temp - s.mayNormal;
+    let statClass = 'normal', statText = 'NORMAL';
+    if (anomaly >= 8) { statClass = 'extreme'; statText = 'EXTREME'; }
+    else if (anomaly >= 5) { statClass = 'hot'; statText = 'HOT'; }
+    else if (anomaly >= 2) { statClass = 'warm'; statText = 'WARM'; }
+    else if (anomaly <= -3) { statClass = 'warm'; statText = 'COOL'; }
+    
+    const cell = document.getElementById(`wcell-${idx}`);
+    const sign = anomaly >= 0 ? '+' : '';
+    cell.innerHTML = `
+      <div class="weather-loc"><div class="weather-name">${s.name}</div><div class="weather-stat ${statClass}">${statText}</div></div>
+      <div class="weather-temp">${temp.toFixed(1)}<span class="unit">°C</span></div>
+      <div class="weather-anomaly">vs May normal: <strong>${sign}${anomaly.toFixed(1)}°C</strong></div>
+      <div class="weather-meta"><span>${time ? time.slice(11,16) + ' UTC' : 'live'}</span><span>${s.lat.toFixed(1)}, ${s.lon.toFixed(1)}</span></div>`;
+    cell.classList.add('flash');
+    setTimeout(() => cell.classList.remove('flash'), 1000);
+    return true;
+  } catch (e) {
+    const cell = document.getElementById(`wcell-${idx}`);
+    if (cell) {
+      cell.innerHTML = `
+        <div class="weather-loc"><div class="weather-name">${s.name}</div><div class="weather-stat normal">OFFLINE</div></div>
+        <div class="weather-temp">—<span class="unit">°C</span></div>
+        <div class="weather-anomaly">Fetch failed</div>
+        <div class="weather-meta"><span>—</span><span>${s.lat.toFixed(1)}, ${s.lon.toFixed(1)}</span></div>`;
+    }
+    return false;
+  }
+}
+
+function setBadge(id, cls, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = el.classList.contains('age-badge') ? 'age-badge ' + cls : 'badge ' + cls;
+  el.textContent = text;
+}
+
+function updateSuccessCount() {
+  document.getElementById('success-count').innerHTML = `<strong>${state.successCount}/${state.totalLive}</strong> live sources connected`;
+}
+
+function setupModeSwitcher() {
+  document.querySelectorAll('.clock-mode button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.clock-mode button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.target = btn.dataset.target;
+      updateCarbonClock();
+    });
+  });
+}
+
+async function refreshAll() {
+  document.getElementById('last-refresh').textContent = new Date().toTimeString().slice(0,8);
+  state.successCount = 0;
+  updateSuccessCount();
+  await Promise.allSettled([fetchCO2(), fetchWeatherAll()]);
+}
+
+function init() {
+  document.getElementById('co2-val').textContent = CONFIG.baseline.co2_ppm.toFixed(1);
+  document.getElementById('emis-val').textContent = CONFIG.baseline.annual_emissions_GtCO2.toFixed(1);
+  document.getElementById('load-time').textContent = new Date().toTimeString().slice(0,8);
+  
+  updateClocks();
+  updateCarbonClock();
+  updateBurnSinceLoad();
+  updateTempMarker();
+  setupModeSwitcher();
+  drawSparkline();
+  
+  setInterval(updateClocks, 1000);
+  setInterval(updateCarbonClock, 1000);
+  setInterval(updateBurnSinceLoad, 1000);
+  
+  refreshAll();
+  setInterval(refreshAll, CONFIG.fetchIntervalMs);
+}
+
+init();
+</script>
+</body>
+</html>
